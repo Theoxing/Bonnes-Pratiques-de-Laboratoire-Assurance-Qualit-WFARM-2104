@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.1 — Qualité & Management de la Qualité</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-chapter="01">
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<button class="menu-toggle" id="menuToggle">☰ Sommaire</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="home-link">← Accueil</a>
+      <div class="course-tag">WFARM2104 · Book 1</div>
+    </div>
+    <h2>Chapitre 1</h2>
+    <nav><ul class="toc">
+      <li><a href="#intro">1.1 Pourquoi parler d'ISO ?</a></li>
+      <li><a href="#definition">1.2 Qu'est-ce que la qualité ?</a></li>
+      <li><a href="#equilibre" class="sub">L'équilibre coût/délai/défauts</a></li>
+      <li><a href="#fournisseur" class="sub">Relation fournisseur–client</a></li>
+      <li><a href="#qms">1.3 Le système de management (QMS)</a></li>
+      <li><a href="#approche" class="sub">L'approche processus</a></li>
+      <li><a href="#relations" class="sub">QM / QA / QC</a></li>
+      <li><a href="#politique" class="sub">Politique & objectifs SMART</a></li>
+      <li><a href="#pdca">1.4 Amélioration continue (PDCA)</a></li>
+      <li><a href="#recap">1.5 À retenir</a></li>
+    </ul></nav>
+    <div class="chapter-nav">
+      <a href="index.html">🏠 Accueil</a>
+      <a href="02-incidents-capa.html">Chapitre 2 → Incidents & CAPA</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="chapter-header">
+      <div class="kicker">Book 1 · Fondamentaux de l'Assurance Qualité</div>
+      <h1>Chapitre 1 — Qualité & Management de la Qualité</h1>
+      <p class="lede">On part de zéro&nbsp;: c'est quoi « la qualité » dans un labo pharmaceutique, pourquoi on parle d'ISO, comment une organisation s'organise pour garantir la qualité (le QMS), et le moteur de tout le système&nbsp;: l'amélioration continue.</p>
+      <div class="slides-ref">Diapositives 10 à 34</div>
+    </header>
+
+    <section id="intro">
+      <h2>1.1 Pourquoi parler d'ISO ?</h2>
+      <p><abbr title="International Organization for Standardization">ISO</abbr> est l'organisation internationale de normalisation, née en 1947 à Londres pour <strong>harmoniser les standards industriels</strong> entre pays. Elle a publié depuis plus de 19 500 normes internationales.</p>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>ISO = <strong>standard d'harmonisation pour la qualité</strong>. Exemple concret&nbsp;: comment calibrer une pipette pour avoir un prélèvement exact&nbsp;? L'ISO fournit le standard de référence qui permet justement cette bonne calibration.</p>
+      </div>
+      <p>Plusieurs normes ISO forment la colonne vertébrale de l'assurance qualité&nbsp;:</p>
+      <div class="kv">
+        <dt>ISO 9000 / 9001</dt><dd>La base de tout système de management de la qualité (QMS). ISO 9001 repose sur l'idée d'<strong>amélioration continue</strong>.</dd>
+        <dt>ISO 17025</dt><dd>Construit sur l'ISO 9000. Exigences générales concernant la <strong>compétence des laboratoires d'essai et d'étalonnage</strong>. Sert de base dans les environnements <em>non réglementés</em>.</dd>
+        <dt>ISO 15189</dt><dd>Norme internationale spécifique aux <strong>laboratoires médicaux</strong>.</dd>
+      </div>
+      <p>On retrouve aussi <strong>ICH Q10</strong> (« Pharmaceutical Quality System »), basé sur ISO 9000, référencé au chapitre 1 des cGMP européennes.</p>
+
+      <div class="box def">
+        <div class="box-title">Les 3 fondamentaux de la qualité (à retenir)</div>
+        <ol style="margin:6px 0 0">
+          <li><strong>Amélioration continue</strong></li>
+          <li><strong>Satisfaction du client</strong></li>
+          <li><strong>Compliance</strong> — conformité à la réglementation</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="definition">
+      <h2>1.2 Qu'est-ce que la qualité ?</h2>
+      <div class="box def">
+        <div class="box-title">Définition — Qualité (ISO 9000)</div>
+        <p>La qualité est le <strong>degré auquel un ensemble de caractéristiques intrinsèques d'un objet satisfait un ensemble d'exigences</strong>. Si les caractéristiques remplissent toutes les exigences → qualité élevée. Sinon → qualité faible.</p>
+      </div>
+      <p>Autrement dit, en une phrase&nbsp;: <strong>la qualité, c'est garantir la conformité aux spécifications.</strong> C'est exactement la formulation que le prof retient (« <em>In short, Quality is ensuring conformity to specifications</em> »).</p>
+
+      <div class="box exam">
+        <div class="box-title">Examen 2025 — Partie 3.2 (/5)</div>
+        <p>« Définissez en une seule phrase la notion de qualité. » → <strong>« La qualité est le degré auquel l'ensemble des caractéristiques intrinsèques d'un objet satisfait un ensemble d'exigences (= conformité aux spécifications). »</strong></p>
+      </div>
+
+      <h3 id="equilibre">L'équilibre coût / délai / défauts</h3>
+      <p>La qualité s'exprime typiquement comme un <strong>équilibre</strong> entre&nbsp;: le <strong>coût</strong>, le <strong>délai (timing)</strong>, et les <strong>défauts</strong> (qualité intrinsèque), parfois aussi la quantité.</p>
+      <div class="box trap">
+        <div class="box-title">Piège conceptuel</div>
+        <p>Comme la qualité est <strong>liée aux spécifications</strong>, des <strong>exigences mal fixées</strong> peuvent produire un « bon » produit (conforme) mais avec une qualité <em>perçue</em> comme mauvaise (côté émotionnel/client). D'où l'importance de bien définir les spécifications dès le départ.</p>
+      </div>
+
+      <h3 id="fournisseur">Relation fournisseur–client & flux des exigences</h3>
+      <p>Dans toute activité, il y a toujours un <strong>fournisseur</strong> et un <strong>client</strong>. Et dans une entreprise, <strong>chacun est à la fois fournisseur et client</strong> (chaîne interne) jusqu'au client externe final.</p>
+      <div class="flow">
+        <div class="step"><span class="n">Amont</span><b>Fournisseur</b><span>fournit matières / données + reçoit des exigences</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">Tâche</span><b>Manufacturier</b><span>transforme (C/F = conforme/non conforme)</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">Aval</span><b>Client</b><span>reçoit matières / données + fixe les exigences</span></div>
+      </div>
+      <p>Fixer de <strong>bonnes spécifications</strong> (= définir correctement la qualité) exige donc une <strong>communication</strong> entre fournisseur, fabricant et client.</p>
+    </section>
+
+    <section id="qms">
+      <h2>1.3 Le système de management de la qualité (QMS)</h2>
+      <div class="box def">
+        <div class="box-title">Définition — QMS (ISO 9000)</div>
+        <p>Un <strong>système de management de la qualité</strong> est un ensemble d'éléments interreliés qu'une organisation utilise pour formuler ses politiques et objectifs qualité, et établir les processus garantissant que ces politiques sont suivies et les objectifs atteints.</p>
+        <p>Ces éléments incluent&nbsp;: structures, programmes, pratiques, <strong>procédures</strong>, plans, rôles, responsabilités, contrats, documents, enregistrements, méthodes, outils, technologies et ressources.</p>
+      </div>
+
+      <h3 id="approche">L'approche processus</h3>
+      <p>Comprendre et gérer des <strong>processus interreliés comme un système</strong> améliore l'efficacité globale de l'organisation. Le pilotage du système se fait via le <strong>cycle PDCA</strong>, avec une focalisation sur le <strong>risk-based thinking</strong> (réflexion fondée sur les risques).</p>
+      <p>L'approche processus permet&nbsp;: la compréhension/cohérence dans la satisfaction des exigences, la considération des processus en termes de valeur ajoutée, l'efficacité des processus, et leur amélioration sur base de données.</p>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>L'approche processus permet aussi de <strong>vérifier si toutes les étapes sont vraiment nécessaires</strong>, de voir si on peut <strong>simplifier les procédés</strong> et <strong>gagner en productivité</strong>.</p>
+      </div>
+
+      <h3 id="relations">Les trois niveaux : QM / QA / QC</h3>
+      <p>Trois notions souvent confondues, hiérarchisées du plus large au plus précis&nbsp;:</p>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Niveau</th><th>Nom</th><th>Rôle</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill">1</span></td><td><strong>Quality Management (QM)</strong></td><td>Définit la <strong>politique générale</strong> de l'organisation envers la qualité.</td></tr>
+          <tr><td><span class="pill">2</span></td><td><strong>Quality Assurance (QA) — GxP</strong></td><td>Le concept et les actions qui <strong>garantissent que la politique est atteinte</strong>.</td></tr>
+          <tr><td><span class="pill">3</span></td><td><strong>Quality Control (QC)</strong></td><td>Une partie du GxP&nbsp;: le <strong>testing</strong> de l'environnement, des installations, des matières, composants et produits selon un standard défini.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>L'« <strong>Assurance Qualité</strong> » est la <em>totalité</em> des actions systématiques nécessaires pour donner une confiance suffisante qu'un produit satisfera les exigences de qualité.</p>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>Tout n'a pas forcément besoin d'assurance qualité → c'est un <strong>équilibre coût/bénéfice</strong>. (On y reviendra avec la gestion du risque, ch.&nbsp;2.)</p>
+      </div>
+
+      <h3 id="politique">Politique qualité & objectifs SMART</h3>
+      <p>La <strong>politique qualité</strong> exprime l'engagement de la direction envers le QMS et permet de fixer des <strong>objectifs qualité</strong>. Ces objectifs doivent toujours être écrits de façon <strong>SMART</strong>&nbsp;:</p>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Lettre</th><th>Signification</th><th>Idée</th></tr></thead>
+        <tbody>
+          <tr><td class="c"><strong>S</strong></td><td>Specific (spécifique)</td><td>Répond aux 6 « W » (Who, What, Where, When, Which, Why).</td></tr>
+          <tr><td class="c"><strong>M</strong></td><td>Measurable (mesurable)</td><td>Critères concrets pour mesurer le progrès.</td></tr>
+          <tr><td class="c"><strong>A</strong></td><td>Achievable (atteignable)</td><td>Réaliste et réalisable.</td></tr>
+          <tr><td class="c"><strong>R</strong></td><td>Relevant (pertinent)</td><td>Représente un objectif qui compte vraiment.</td></tr>
+          <tr><td class="c"><strong>T</strong></td><td>Timely (temporel)</td><td>Encadré dans le temps (échéance).</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="slides-ref">Origine&nbsp;: G. T. Doran, 1981. Exemple emblématique d'objectif SMART cité au cours&nbsp;: le discours de Kennedy « envoyer un homme sur la Lune avant la fin de la décennie ».</p>
+    </section>
+
+    <section id="pdca">
+      <h2>1.4 L'amélioration continue — le cycle PDCA</h2>
+      <p>Un bon QMS est la <strong>pierre angulaire de l'amélioration continue</strong>. Le moteur est la <strong>roue de Deming</strong>, le cycle <abbr title="Plan – Do – Check – Act">PDCA</abbr> (parfois appelé PDAC dans le sujet d'examen — même chose).</p>
+
+      <div class="flow">
+        <div class="step"><span class="n">P</span><b>Plan — Planifier</b><span>Identifier le problème, planifier l'action / le changement.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">D</span><b>Do — Faire</b><span>Mettre en œuvre l'action (souvent à petite échelle / pilote).</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">C</span><b>Check — Vérifier</b><span>Mesurer les résultats, comparer aux attentes.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">A</span><b>Act — Agir / Ancrer</b><span>Standardiser ce qui marche, corriger sinon, puis recommencer.</span></div>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">Note du cours (essentielle)</div>
+        <p>La <strong>mise à jour du standard est fondamentale</strong> pour <strong>ancrer les nouveaux process</strong> à l'étape <em>Act</em>. Sans cette mise à jour, on retombe à l'ancien niveau de qualité.</p>
+      </div>
+      <p>L'image-clé du cours&nbsp;: la roue monte une pente, et à chaque tour on <strong>consolide</strong> le niveau de qualité atteint, qui devient le <strong>nouveau standard</strong> (une cale empêche la roue de redescendre = le standard mis à jour).</p>
+
+      <div class="box exam">
+        <div class="box-title">Examen 2025 — Partie 3.5 (/5)</div>
+        <p>« Quelles sont les grandes étapes d'un processus d'amélioration continue (PDCA)&nbsp;? » → <strong>Plan → Do → Check → Act</strong>, puis on <strong>boucle</strong>. Insiste sur le rôle de <em>Act</em> = <strong>standardiser / ancrer</strong> les améliorations dans le nouveau standard avant de recommencer un tour.</p>
+      </div>
+    </section>
+
+    <section id="recap">
+      <h2>1.5 À retenir</h2>
+      <ul>
+        <li><strong>Qualité</strong> = degré de satisfaction des exigences = <strong>conformité aux spécifications</strong>.</li>
+        <li>3 fondamentaux&nbsp;: <strong>amélioration continue, satisfaction client, compliance</strong>.</li>
+        <li><strong>QM &gt; QA (GxP) &gt; QC</strong> (du plus large au testing concret).</li>
+        <li>Objectifs qualité = <strong>SMART</strong>.</li>
+        <li><strong>PDCA</strong> = moteur de l'amélioration continue&nbsp;; <em>Act</em> ancre les gains dans un nouveau standard.</li>
+        <li>ISO 9000 = base&nbsp;; ISO 17025 = labos d'essai&nbsp;; ISO 15189 = labos médicaux.</li>
+      </ul>
+      <div class="box tip">
+        <div class="box-title">Teste-toi</div>
+        <ul style="margin:6px 0 0">
+          <li>Définis la qualité en une phrase.</li>
+          <li>Quelle est la différence entre QA et QC&nbsp;?</li>
+          <li>Que signifie chaque lettre de SMART&nbsp;? Et de PDCA&nbsp;?</li>
+          <li>Pourquoi l'étape <em>Act</em> est-elle cruciale&nbsp;?</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="foot-nav">
+      <a href="index.html"><span class="dir">◀ Retour</span><span class="ttl">Accueil & carte de l'examen</span></a>
+      <a class="next" href="02-incidents-capa.html"><span class="dir">Suivant ▶</span><span class="ttl">Ch. 2 — Incidents, OOS, CAPA & Risque</span></a>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

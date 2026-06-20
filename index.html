@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WFARM2104 — Bonnes Pratiques de Laboratoire · Accueil</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<div class="content" style="max-width:1080px;margin:0 auto">
+
+  <div class="hero">
+    <div class="course-tag" style="color:#a9d4c8">WFARM2104 · Th. Pronce (2023)</div>
+    <h1>Bonnes Pratiques de Laboratoire & Assurance Qualité</h1>
+    <p>Cours complet reconstruit chapitre par chapitre, à partir des diapositives et de tes notes prises au cours. Pensé pour quelqu'un qui découvre la matière : chaque notion est expliquée à partir de zéro, avec des tableaux, des schémas, des définitions, et des encadrés <strong style="color:#ffe9b0">📝 Examen</strong> indiquant ce qui est tombé en juin 2025 (et ce sur quoi le prof pourrait interroger).</p>
+    <div class="meta">3 « Books » · 308 diapositives · 11 chapitres</div>
+  </div>
+
+  <div class="global-prog">
+    <div class="bar"><i id="gbar" style="width:0%"></i></div>
+    <small id="gtxt">Progression : 0 / 11 chapitres lus</small>
+  </div>
+
+  <div class="box tip">
+    <div class="box-title">Comment utiliser ce site</div>
+    <p>Chaque chapitre est un fichier autonome avec un <strong>sommaire à gauche</strong> (clique pour sauter d'une partie à l'autre) et une <strong>barre de progression</strong> en haut. Les chapitres se cochent automatiquement comme « lus » quand tu arrives au bas. Garde les fichiers <code>style.css</code> et <code>script.js</code> dans le même dossier que les pages HTML.</p>
+  </div>
+
+  <h2 style="color:var(--green-d);border-bottom:2px solid var(--line);padding-bottom:6px">Les 11 chapitres</h2>
+  <div class="grid" id="grid">
+    <a class="card" href="01-qualite.html" data-ch="01"><div class="num">1</div><h3>Qualité & Management de la Qualité</h3><p>ISO, définition de la qualité, QMS, politique & objectifs SMART, amélioration continue (PDCA).</p><div class="chk"><input type="checkbox" disabled><span class="lbl">À lire</span></div></a>
+    <a class="card" href="02-incidents-capa.html" data-ch="02"><div class="num">2</div><h3>Incidents, OOS, CAPA & Risque</h3><p>Investigation, QQOQCCP, 5 pourquoi, Ishikawa, investigation OOS, retest, erreur humaine, <strong>3 types de CAPA</strong>, change control, gestion du risque (ICH&nbsp;Q9).</p><div class="chk"><input type="checkbox" disabled><span class="lbl">À lire</span></div></a>
+    <a class="card" href="03-normes.html" data-ch="03"><div class="num">3</div><h3>Les normes applicables</h3><p>GxP, ISO 17025, GLP, GCLP, GMP, pharmacopées — et surtout <strong>certifiante vs obligatoire</strong>.</p><div class="chk"><input type="checkbox" disabled><span class="lbl">À lire</span></div></a>
+    <a class="card" href="04-integrite-donnees.html" data-ch="04"><div class="num">4</div><h3>Intégrité des données (ALCOA)</h3><p>Data integrity, raw data, métadonnées, cycle de vie, les 5 principes <strong>ALCOA</strong>.</p><div class="chk"><input type="checkbox" disabled><span class="lbl">À lire</span></div></a>
+    <a class="card" href="05-documentation.html" data-ch="05"><div class="num">5</div><h3>Documentation & spécifications</h3><p>Types de documents (procédure / spécification / instruction), SOP, pyramide documentaire, corrections ALCOA, <strong>spécifications & arrondis</strong>.</p><div class="chk"><input type="checkbox" disabled><span class="lbl">À lire</span></div></a>
+    <a class="card" href="06-personnel.html" data-ch="06"><div class="num">6</div><h3>Personnel</h3><p>Qualification & formation, compétence, EQA/PT, hygiène, personnel-clé, responsabilités.</p><div class="chk"><input type="checkbox" disabled><span class="lbl">À lire</span></div></a>
+    <a class="card" href="07-locaux.html" data-ch="07"><div class="num">7</div><h3>Locaux (Facilities)</h3><p>Conception, séparation, archivage, environnement, 5S, exigences ISO 17025.</p><div class="chk"><input type="checkbox" disabled><span class="lbl">À lire</span></div></a>
+    <a class="card" href="08-materiel.html" data-ch="08"><div class="num">8</div><h3>Matériel & réactifs</h3><p>Réactifs, étiquetage, péremption, standards de référence, qualité de l'eau.</p><div class="chk"><input type="checkbox" disabled><span class="lbl">À lire</span></div></a>
+    <a class="card" href="09-echantillonnage.html" data-ch="09"><div class="num">9</div><h3>Échantillonnage</h3><p>Prélèvement représentatif, transport, étiquetage, chaîne de traçabilité, biobanque.</p><div class="chk"><input type="checkbox" disabled><span class="lbl">À lire</span></div></a>
+    <a class="card" href="10-qualification.html" data-ch="10"><div class="num">10</div><h3>Qualification des instruments</h3><p>Calibration & <strong>EMT</strong>, traçabilité métrologique, logbook, identification de l'équipement, <strong>DQ/IQ/OQ/PQ</strong> (modèle en V), SST.</p><div class="chk"><input type="checkbox" disabled><span class="lbl">À lire</span></div></a>
+    <a class="card" href="11-validation.html" data-ch="11"><div class="num">11</div><h3>Validation des méthodes & Westgard</h3><p>Cycle de vie, ATP, paramètres (exactitude/biais, précision, <strong>linéarité</strong>), validation, <strong>règles de Westgard</strong> & cartes de contrôle.</p><div class="chk"><input type="checkbox" disabled><span class="lbl">À lire</span></div></a>
+  </div>
+
+  <h2 style="color:var(--green-d);border-bottom:2px solid var(--line);padding-bottom:6px">🗺️ Carte de l'examen de juin 2025 → chapitres</h2>
+  <p>Voici où réviser chaque partie de l'examen de l'an dernier. <strong>Attention&nbsp;:</strong> ce n'est qu'un seul examen — le programme entier est interrogeable. Les chapitres couvrent donc bien plus que ces seules questions.</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Partie de l'examen 2025</th><th>Sujet</th><th>Chapitre(s) à réviser</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1.</strong> Gestion des spécifications (/10)</td><td>Conformité & arrondis (5 cas)</td><td><a class="inline" href="05-documentation.html#specifications">Ch. 5 — Spécifications</a></td></tr>
+      <tr><td><strong>2.1</strong> QCM</td><td>Définition des GMP</td><td><a class="inline" href="03-normes.html#gmp">Ch. 3 — GMP</a></td></tr>
+      <tr><td><strong>2.2</strong> QCM</td><td>Définition « procédure »</td><td><a class="inline" href="05-documentation.html#types">Ch. 5 — Types de documents</a></td></tr>
+      <tr><td><strong>2.3 / 2.4</strong> QCM</td><td>Identification équipement / logbook</td><td><a class="inline" href="10-qualification.html#logbook">Ch. 10 — Logbook & équipement</a></td></tr>
+      <tr><td><strong>2.5</strong> QCM</td><td>Certifiante vs obligatoire</td><td><a class="inline" href="03-normes.html#certif">Ch. 3 — Certifiante/obligatoire</a></td></tr>
+      <tr><td><strong>2.6</strong> QCM</td><td>Ordre des étapes de qualification</td><td><a class="inline" href="10-qualification.html#vmodel">Ch. 10 — DQ/IQ/OQ/PQ</a></td></tr>
+      <tr><td><strong>2.7</strong> QCM</td><td>Change control</td><td><a class="inline" href="02-incidents-capa.html#change">Ch. 2 — Change control</a></td></tr>
+      <tr><td><strong>3.1</strong> Connaissances (/5)</td><td>3 types de CAPA</td><td><a class="inline" href="02-incidents-capa.html#capa">Ch. 2 — CAPA</a></td></tr>
+      <tr><td><strong>3.2</strong></td><td>Définir la qualité</td><td><a class="inline" href="01-qualite.html#definition">Ch. 1 — Définition</a></td></tr>
+      <tr><td><strong>3.3</strong></td><td>Étapes investigation OOS</td><td><a class="inline" href="02-incidents-capa.html#oos">Ch. 2 — OOS</a></td></tr>
+      <tr><td><strong>3.4</strong></td><td>Cycle de vie d'une méthode</td><td><a class="inline" href="11-validation.html#cycle">Ch. 11 — Cycle de vie</a></td></tr>
+      <tr><td><strong>3.5</strong></td><td>Amélioration continue (PDCA)</td><td><a class="inline" href="01-qualite.html#pdca">Ch. 1 — PDCA</a></td></tr>
+      <tr><td><strong>4.1</strong> Exercices (/5)</td><td>Erreur humaine → reformer ?</td><td><a class="inline" href="02-incidents-capa.html#her">Ch. 2 — Erreur humaine</a></td></tr>
+      <tr><td><strong>4.2</strong></td><td>OOS sans cause → retest n=3 ?</td><td><a class="inline" href="02-incidents-capa.html#retest">Ch. 2 — Retest</a></td></tr>
+      <tr><td><strong>4.3</strong></td><td>Calibration balance & EMT</td><td><a class="inline" href="10-qualification.html#calibration">Ch. 10 — Calibration/EMT</a></td></tr>
+      <tr><td><strong>4.4</strong></td><td>SST non atteints en HPLC</td><td><a class="inline" href="11-validation.html#sst">Ch. 11 — SST</a></td></tr>
+      <tr><td><strong>5.1</strong> Data integrity (/10)</td><td>Manquements documentaires → ALCOA</td><td><a class="inline" href="04-integrite-donnees.html#alcoa">Ch. 4 — ALCOA</a></td></tr>
+      <tr><td><strong>5.2</strong></td><td>Règles de Westgard sur carte de contrôle</td><td><a class="inline" href="11-validation.html#westgard">Ch. 11 — Westgard</a></td></tr>
+      <tr><td><strong>6.</strong> Validation de méthode (/10)</td><td>Linéarité & exactitude (biais)</td><td><a class="inline" href="11-validation.html#linearite">Ch. 11 — Linéarité/exactitude</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="box note" style="margin-top:26px">
+    <div class="box-title">Note importante du prof (relevée dans tes notes)</div>
+    <p>Sur la diapositive des spécifications : « <strong>=> 5 questions à l'examen sur la conformité & les arrondies&nbsp;!!</strong> » et, sur l'exercice de data integrity : « <strong>Identifier les failles et corriger (suivre ALCOA) – EXAMEN</strong> ». Ces deux blocs (Ch.&nbsp;5 et Ch.&nbsp;4) sont donc des valeurs sûres&nbsp;: à maîtriser parfaitement.</p>
+  </div>
+
+</div>
+<script src="script.js"></script>
+<script>
+/* Progression globale + cases cochées à partir du localStorage */
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card[data-ch]'));
+  var done=0;
+  cards.forEach(function(c){
+    var id=c.getAttribute('data-ch');
+    var ok=false;try{ok=localStorage.getItem('bpl_done_'+id)==='1';}catch(e){}
+    var cb=c.querySelector('input'),lbl=c.querySelector('.lbl');
+    if(ok){cb.checked=true;c.classList.add('done');lbl.textContent='Lu ✓';done++;}
+  });
+  var pct=Math.round(done/cards.length*100);
+  var gb=document.getElementById('gbar'),gt=document.getElementById('gtxt');
+  if(gb)gb.style.width=pct+'%';
+  if(gt)gt.textContent='Progression : '+done+' / '+cards.length+' chapitres lus ('+pct+'%)';
+})();
+</script>
+</body>
+</html>

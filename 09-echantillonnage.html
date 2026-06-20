@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.9 — L'échantillonnage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-chapter="09">
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<button class="menu-toggle" id="menuToggle">☰ Sommaire</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="home-link">← Accueil</a>
+      <div class="course-tag">WFARM2104 · Book 3</div>
+    </div>
+    <h2>Chapitre 9</h2>
+    <nav><ul class="toc">
+      <li><a href="#principes">9.1 Un échantillon représentatif</a></li>
+      <li><a href="#sample" class="sub">Définition & resampling</a></li>
+      <li><a href="#transport">9.2 Transport & conservation</a></li>
+      <li><a href="#tracabilite">9.3 Traçabilité & acceptation</a></li>
+      <li><a href="#biobanque">9.4 Biobanque</a></li>
+      <li><a href="#recap">9.5 À retenir</a></li>
+    </ul></nav>
+    <div class="chapter-nav">
+      <a href="08-materiel.html">← Chapitre 8</a>
+      <a href="10-qualification.html">Chapitre 10 → Qualification</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="chapter-header">
+      <div class="kicker">Book 3 · Éléments du système qualité</div>
+      <h1>Chapitre 9 — L'échantillonnage</h1>
+      <p class="lede">Toute la chaîne analytique repose sur une hypothèse&nbsp;: l'échantillon <strong>représente</strong> bien le lot ou le patient dont il est issu. Si l'échantillonnage est mauvais, aucune analyse, si précise soit-elle, ne sauvera le résultat.</p>
+      <div class="slides-ref">Diapositives 231 à 239</div>
+    </header>
+
+    <section id="principes">
+      <h2>9.1 Un échantillon représentatif — la clé du QC</h2>
+      <p>La <strong>représentativité</strong> de l'échantillon est <strong>la clé du contrôle qualité</strong>. Plusieurs facteurs la conditionnent&nbsp;:</p>
+      <ul>
+        <li><strong>Homogénéité</strong> critique (un prélèvement non homogène fausse tout).</li>
+        <li>Le <strong>contenant impacte la stabilité</strong> (matériau, étanchéité).</li>
+        <li><strong>Holding time</strong> (délai max avant analyse) et <strong>traçabilité</strong> à respecter.</li>
+      </ul>
+
+      <div class="box def" id="sample">
+        <div class="box-title">Définition — Sample (échantillon)</div>
+        <p>Portion prélevée <strong>selon une procédure définie</strong>, de <strong>taille suffisante</strong> (en incluant le matériel nécessaire aux <strong>répétitions</strong>/contre-analyses).</p>
+      </div>
+      <div class="box trap">
+        <div class="box-title">Resampling — rare et encadré</div>
+        <p>Re-prélever un échantillon est <strong>rare</strong>&nbsp;: justifié seulement si le premier a été <strong>mal géré</strong> ou nécessite un <strong>remplacement</strong> légitime. Ce n'est pas un moyen de «&nbsp;réessayer&nbsp;» jusqu'à obtenir le bon résultat.</p>
+      </div>
+    </section>
+
+    <section id="transport">
+      <h2>9.2 Transport & conservation</h2>
+      <p>Le transport doit être <strong>monitoré</strong>&nbsp;: respect du <strong>timeframe</strong>, de la <strong>température</strong>, et présence des <strong>conservateurs / anticoagulants</strong> requis.</p>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>«&nbsp;<strong>Tout échantillon peut constituer un biohazard</strong>&nbsp;»&nbsp;: par précaution, on manipule chaque échantillon comme potentiellement infectieux.</p>
+      </div>
+    </section>
+
+    <section id="tracabilite">
+      <h2>9.3 Traçabilité & critères d'acceptation</h2>
+      <div class="box def">
+        <div class="box-title">Définition — Requisition form</div>
+        <p>Formulaire de demande qui établit le <strong>lien échantillon ↔ participant/patient ↔ test</strong> demandé. C'est la pièce qui relie l'échantillon à son contexte.</p>
+      </div>
+      <ul>
+        <li><strong>Labeling&nbsp;:</strong> identifiants <strong>uniques</strong> sur chaque échantillon.</li>
+        <li><strong>Critères d'acceptation / de rejet</strong> documentés. Exemples de motifs de rejet&nbsp;: <span class="pill alt">hémolyse</span> <span class="pill alt">lipémie</span> <span class="pill alt">ictère</span>.</li>
+        <li><strong>Audit trails &amp; chain-of-custody</strong> (chaîne de possession) de la <strong>collecte jusqu'au disposal</strong> (élimination).</li>
+      </ul>
+    </section>
+
+    <section id="biobanque">
+      <h2>9.4 La biobanque</h2>
+      <div class="box def">
+        <div class="box-title">Définition — Biobanque</div>
+        <p>Structure de conservation organisée d'échantillons biologiques. En Belgique&nbsp;: <strong>AR du 9 janvier 2018</strong>, avec <strong>déclaration à l'AFMPS</strong> et exigence de <strong>certification</strong>.</p>
+      </div>
+    </section>
+
+    <section id="recap">
+      <h2>9.5 À retenir</h2>
+      <ul>
+        <li><strong>Représentativité = clé du QC</strong>&nbsp;; homogénéité critique&nbsp;; le contenant impacte la stabilité&nbsp;; respecter holding time et traçabilité.</li>
+        <li><strong>Sample&nbsp;:</strong> procédure définie, taille suffisante (répétitions incluses)&nbsp;; <strong>resampling rare</strong> et justifié.</li>
+        <li><strong>Transport monitoré&nbsp;:</strong> temps, T°, conservateurs/anticoagulants&nbsp;; tout échantillon = biohazard potentiel.</li>
+        <li><strong>Traçabilité&nbsp;:</strong> requisition form (lien échantillon-participant-test), identifiants uniques, critères d'acceptation/rejet (hémolyse, lipémie, ictère), chain-of-custody collecte → disposal.</li>
+        <li><strong>Biobanque&nbsp;:</strong> AR 9/1/2018, déclaration AFMPS, certification.</li>
+      </ul>
+    </section>
+
+    <div class="foot-nav">
+      <a href="08-materiel.html"><span class="dir">◀ Précédent</span><span class="ttl">Ch. 8 — Matériel & réactifs</span></a>
+      <a class="next" href="10-qualification.html"><span class="dir">Suivant ▶</span><span class="ttl">Ch. 10 — Qualification des instruments</span></a>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

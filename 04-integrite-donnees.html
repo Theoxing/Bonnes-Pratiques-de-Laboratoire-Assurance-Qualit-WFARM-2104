@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.4 — Intégrité des données (Data Integrity & ALCOA)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-chapter="04">
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<button class="menu-toggle" id="menuToggle">☰ Sommaire</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="home-link">← Accueil</a>
+      <div class="course-tag">WFARM2104 · Book 3</div>
+    </div>
+    <h2>Chapitre 4</h2>
+    <nav><ul class="toc">
+      <li><a href="#labo-data">4.1 Le labo, une «&nbsp;manufacture de données&nbsp;»</a></li>
+      <li><a href="#vocab">4.2 Vocabulaire : raw data, metadata…</a></li>
+      <li><a href="#cycle" class="sub">Cycle de vie de la donnée</a></li>
+      <li><a href="#alcoa">4.3 ALCOA — les 5 principes ⭐</a></li>
+      <li><a href="#application">4.4 Application pratique</a></li>
+      <li><a href="#exam-di" class="sub">L'exercice d'examen (Partie 5)</a></li>
+      <li><a href="#recap">4.5 À retenir</a></li>
+    </ul></nav>
+    <div class="chapter-nav">
+      <a href="03-normes.html">← Chapitre 3</a>
+      <a href="05-documentation.html">Chapitre 5 → Documentation</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="chapter-header">
+      <div class="kicker">Book 3 · Éléments du système qualité</div>
+      <h1>Chapitre 4 — L'intégrité des données (ALCOA)</h1>
+      <p class="lede">Un laboratoire ne produit pas vraiment des médicaments&nbsp;: il produit des <strong>données</strong>. Si la donnée n'est pas fiable, la décision qu'elle fonde (libérer un lot, valider un médicament) ne l'est pas non plus. Ce chapitre court mais <strong>central pour l'examen</strong> formalise les 5 principes <strong>ALCOA</strong>.</p>
+      <div class="slides-ref">Diapositives 143 à 151</div>
+    </header>
+
+    <section id="labo-data">
+      <h2>4.1 Le laboratoire, une «&nbsp;manufacture de données&nbsp;»</h2>
+      <p>La matière première du laboratoire, c'est l'échantillon&nbsp;; son produit fini, c'est <strong>la donnée</strong>. Cette donnée doit être&nbsp;:</p>
+      <div class="flow">
+        <div class="step"><b>Fiable</b><span>on peut s'y fier</span></div>
+        <div class="step"><b>Représentative</b><span>reflète la réalité de l'échantillon</span></div>
+        <div class="step"><b>Reproductible</b><span>retrouvée si on refait</span></div>
+        <div class="step"><b>Traçable</b><span>on remonte à sa source</span></div>
+      </div>
+
+      <div class="box def">
+        <div class="box-title">Définition — Intégrité des données (data integrity)</div>
+        <p>Mesure dans laquelle les données sont <strong>complètes, cohérentes et exactes</strong> tout au long de <strong>l'ensemble de leur cycle de vie</strong> (de la génération à la destruction).</p>
+      </div>
+    </section>
+
+    <section id="vocab">
+      <h2>4.2 Le vocabulaire essentiel</h2>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Raw data</strong> (donnée brute)</td><td>L'<strong>enregistrement original</strong>, la 1<sup>re</sup> capture de l'information (sur papier ou électronique). C'est la donnée «&nbsp;source&nbsp;».</td></tr>
+          <tr><td><strong>Data processing</strong></td><td>Traitement de la donnée brute → produit une <strong>donnée dérivée</strong> (derived data, ex. un calcul de moyenne).</td></tr>
+          <tr><td><strong>Metadata</strong></td><td>Données qui <strong>décrivent d'autres données</strong> (leur donnent contexte et sens). Exemple typique&nbsp;: l'<strong>audit trail</strong> — qui a fait quoi, quand, pourquoi.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3 id="cycle">Cycle de vie de la donnée</h3>
+      <div class="flow">
+        <div class="step"><div class="n">1</div><b>Génération</b></div><div class="arrow">→</div>
+        <div class="step"><div class="n">2</div><b>Traitement</b></div><div class="arrow">→</div>
+        <div class="step"><div class="n">3</div><b>Usage</b></div><div class="arrow">→</div>
+        <div class="step"><div class="n">4</div><b>Rétention</b></div><div class="arrow">→</div>
+        <div class="step"><div class="n">5</div><b>Archivage</b></div><div class="arrow">→</div>
+        <div class="step"><div class="n">6</div><b>Destruction</b></div>
+      </div>
+      <p>L'intégrité doit être garantie <strong>à chacune de ces étapes</strong>, pas seulement au moment de la mesure.</p>
+    </section>
+
+    <section id="alcoa">
+      <h2>4.3 ⭐ ALCOA — les 5 principes de l'intégrité</h2>
+      <div class="box exam">
+        <div class="box-title">Examen — les 5 principes ALCOA (Partie 5, Q1)</div>
+        <p>ALCOA est l'acronyme à connaître <strong>par cœur</strong>. À l'examen, on vous donne un document (un formulaire rempli) et vous devez <strong>identifier les manquements ligne par ligne</strong> puis <strong>les rattacher au(x) principe(s) ALCOA violé(s)</strong>.</p>
+      </div>
+
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Lettre</th><th>Principe</th><th>Signification</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td><strong>Attributable</strong></td><td>Attribuable à <strong>la personne qui génère</strong> la donnée (qui&nbsp;? → signature/initiales).</td></tr>
+          <tr><td><strong>L</strong></td><td><strong>Legible</strong></td><td><strong>Lisible et permanent</strong> (pas de crayon effaçable, pas de rature qui masque).</td></tr>
+          <tr><td><strong>C</strong></td><td><strong>Contemporaneous</strong></td><td>Capturée <strong>au moment même où l'opération a lieu</strong> (pas a posteriori).</td></tr>
+          <tr><td><strong>O</strong></td><td><strong>Original</strong></td><td>Le <strong>record original</strong>, ou une «&nbsp;<strong>true copy</strong>&nbsp;» certifiée conforme.</td></tr>
+          <tr><td><strong>A</strong></td><td><strong>Accurate</strong></td><td><strong>Exacte</strong>, sans erreur, reflétant la réalité.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="box tip">
+        <div class="box-title">Astuce mnémotechnique</div>
+        <p><strong>A</strong>ttribuable · <strong>L</strong>isible · <strong>C</strong>ontemporaine · <strong>O</strong>riginale · e<strong>A</strong>xacte. Certaines versions étendues parlent d'<strong>ALCOA+</strong> (en ajoutant&nbsp;: Complete, Consistent, Enduring, Available), mais le socle à maîtriser ici est ALCOA.</p>
+      </div>
+    </section>
+
+    <section id="application">
+      <h2>4.4 Application pratique</h2>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>ALCOA s'applique <strong>aussi bien au papier qu'à l'électronique</strong>. Les points de contrôle concrets&nbsp;:</p>
+      </div>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Élément de contrôle</th><th>Principe ALCOA concerné</th></tr></thead>
+        <tbody>
+          <tr><td>Horloges synchronisées (date/heure correctes)</td><td>Contemporaneous</td></tr>
+          <tr><td>Registres d'accès / droits d'accès</td><td>Attributable</td></tr>
+          <tr><td>Contrôle des <strong>templates vierges</strong> (formulaires blancs numérotés)</td><td>Original / Accurate</td></tr>
+          <tr><td><strong>Audit trail</strong> (qui modifie quoi, quand, pourquoi)</td><td>Attributable / Original</td></tr>
+          <tr><td>Capture automatique, imprimantes sur balances</td><td>Accurate / Contemporaneous</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="box exam" id="exam-di">
+        <div class="box-title">Examen — la méthode pour la Partie 5.1 (/10)</div>
+        <p>On vous remet un <strong>formulaire rempli à la main</strong> (par ex. un cahier de calibration de balance, comme dans l'examen 2025). Procédez ainsi&nbsp;:</p>
+        <ol>
+          <li>Repérez chaque <strong>anomalie ligne par ligne</strong> (numérotez en partant du haut).</li>
+          <li>Pour chacune, demandez-vous quel principe ALCOA est bafoué.</li>
+        </ol>
+        <p>Exemples de manquements typiques à débusquer&nbsp;:</p>
+        <ul>
+          <li>Une case <strong>non signée / sans initiales</strong> → <em>Attributable</em>.</li>
+          <li>Une <strong>rature qui masque</strong> la valeur d'origine (correcteur, gribouillis) → <em>Legible</em> + <em>Original</em>.</li>
+          <li>Une <strong>date manquante</strong> ou ajoutée plus tard → <em>Contemporaneous</em>.</li>
+          <li>Une ligne <strong>laissée vide</strong> sans «&nbsp;N/A&nbsp;» / non barrée → <em>Complete</em> (ALCOA+).</li>
+          <li>Un résultat <strong>hors tolérance noté «&nbsp;conforme&nbsp;»</strong> → <em>Accurate</em>.</li>
+          <li>Une correction sans <strong>1 trait simple + initiales + date</strong> → <em>Original / Accurate</em> (voir Ch.5 sur la correction d'entrée).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="recap">
+      <h2>4.5 À retenir</h2>
+      <ul>
+        <li>Le labo est une <strong>manufacture de données</strong>&nbsp;: fiables, représentatives, reproductibles, traçables.</li>
+        <li><strong>Raw data</strong> = enregistrement original&nbsp;; <strong>metadata</strong> = données décrivant la donnée (ex. audit trail).</li>
+        <li>L'intégrité couvre <strong>tout le cycle de vie</strong> (génération → destruction).</li>
+        <li><strong>ALCOA&nbsp;: Attributable, Legible, Contemporaneous, Original, Accurate</strong> — à connaître par cœur.</li>
+        <li>À l'examen&nbsp;: <strong>identifier les manquements d'un formulaire ligne par ligne</strong> et les rattacher au principe ALCOA violé.</li>
+      </ul>
+    </section>
+
+    <div class="foot-nav">
+      <a href="03-normes.html"><span class="dir">◀ Précédent</span><span class="ttl">Ch. 3 — Les normes applicables</span></a>
+      <a class="next" href="05-documentation.html"><span class="dir">Suivant ▶</span><span class="ttl">Ch. 5 — Documentation & spécifications</span></a>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

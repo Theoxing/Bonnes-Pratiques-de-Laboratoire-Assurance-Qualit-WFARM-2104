@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.2 — Incidents, OOS, CAPA & Risque</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-chapter="02">
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<button class="menu-toggle" id="menuToggle">☰ Sommaire</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="home-link">← Accueil</a>
+      <div class="course-tag">WFARM2104 · Book 1</div>
+    </div>
+    <h2>Chapitre 2</h2>
+    <nav><ul class="toc">
+      <li><a href="#incident">2.1 Incident & déviation</a></li>
+      <li><a href="#investigation">2.2 Bien investiguer</a></li>
+      <li><a href="#qqoqccp" class="sub">QQOQCCP</a></li>
+      <li><a href="#classification" class="sub">Classification du risque</a></li>
+      <li><a href="#outils" class="sub">5 pourquoi & Ishikawa</a></li>
+      <li><a href="#oos">2.3 Investigation OOS</a></li>
+      <li><a href="#phases" class="sub">Les phases I → III</a></li>
+      <li><a href="#retest">2.4 Retest, re-sample, moyennage</a></li>
+      <li><a href="#her">2.5 L'erreur humaine (HER)</a></li>
+      <li><a href="#capa">2.6 Les 3 types de CAPA</a></li>
+      <li><a href="#change">2.7 Change Control</a></li>
+      <li><a href="#risk">2.8 Gestion du risque (ICH Q9)</a></li>
+      <li><a href="#recap">2.9 À retenir</a></li>
+    </ul></nav>
+    <div class="chapter-nav">
+      <a href="01-qualite.html">← Chapitre 1</a>
+      <a href="03-normes.html">Chapitre 3 → Les normes</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="chapter-header">
+      <div class="kicker">Book 1 · Fondamentaux de l'Assurance Qualité</div>
+      <h1>Chapitre 2 — Incidents, OOS, CAPA & Gestion du risque</h1>
+      <p class="lede">Le cœur opérationnel du cours&nbsp;: que faire quand quelque chose ne va pas&nbsp;? Comment investiguer un incident ou un résultat hors spécification, quelles actions correctives mettre en place (CAPA), comment gérer les changements et anticiper les risques. <strong>Plusieurs questions d'examen viennent d'ici.</strong></p>
+      <div class="slides-ref">Diapositives 35 à 84</div>
+    </header>
+
+    <section id="incident">
+      <h2>2.1 Incident & déviation</h2>
+      <div class="box def">
+        <div class="box-title">Définition — Incident</div>
+        <p>Un incident est un <strong>événement non planifié et inattendu</strong>&nbsp;: un défaut (non-conformité), une situation indésirable, ou une <strong>déviation par rapport à une instruction approuvée (SOP)</strong>.</p>
+      </div>
+      <p>Gérer un incident, c'est&nbsp;: <strong>documenter</strong> l'anomalie, en faire l'<strong>analyse de la cause racine</strong> (root cause analysis), puis définir des <strong>actions correctives/préventives (CAPA)</strong>.</p>
+      <h4>Pourquoi gérer les incidents ?</h4>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Raisons « qualité / conformité »</th><th>Bonnes pratiques d'affaires</th></tr></thead>
+        <tbody>
+          <tr><td>Garantir la conformité du produit</td><td>Éviter les pertes (produit / finances)</td></tr>
+          <tr><td>Éviter les rappels et leur impact (réputation)</td><td>Bonne utilisation des ressources</td></tr>
+          <tr><td>Compliance</td><td>Apprendre de ses erreurs → amélioration continue</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="investigation">
+      <h2>2.2 Comment bien investiguer</h2>
+      <p>Tout commence par une <strong>bonne description de l'événement</strong>. Plus la description est précise, meilleure sera l'investigation.</p>
+
+      <h3 id="qqoqccp">La méthode QQOQCCP</h3>
+      <p>On pose systématiquement les bonnes questions&nbsp;:</p>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Question</th><th>Quoi documenter</th></tr></thead>
+        <tbody>
+          <tr><td><strong>What</strong> — Quoi&nbsp;?</td><td>Identification de l'incident</td></tr>
+          <tr><td><strong>Who</strong> — Qui&nbsp;?</td><td>Acteurs, témoins</td></tr>
+          <tr><td><strong>Where</strong> — Où&nbsp;?</td><td>Salle, machine, objet en cause</td></tr>
+          <tr><td><strong>When</strong> — Quand&nbsp;?</td><td>Première observation, étape impactée, depuis quand</td></tr>
+          <tr><td><strong>How</strong> — Comment&nbsp;?</td><td>Procédure suivie, comment le problème s'est produit</td></tr>
+          <tr><td><strong>How much</strong> — Combien&nbsp;?</td><td>Pièces, lots, personnes, documents impactés</td></tr>
+          <tr><td><strong>Why</strong> — Pourquoi&nbsp;?</td><td>Cause apparente / immédiate</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Le diagramme <strong>« is / is not »</strong> (est / n'est pas) est aussi un bon outil pour cadrer l'événement.</p>
+
+      <h4>Les bonnes pratiques d'investigation</h4>
+      <ul>
+        <li><strong>Multidisciplinaire</strong>, en équipe.</li>
+        <li>Ne pas <strong>sauter aux conclusions</strong>, ne pas s'arrêter aux actions immédiates.</li>
+        <li>Méfiance vis-à-vis des similarités avec des incidents passés.</li>
+        <li>Ne jamais écarter une cause racine potentielle sans <strong>données à l'appui</strong>.</li>
+        <li>Outils standardisés — mais <strong>pas</strong> un processus d'investigation standardisé.</li>
+        <li><strong>Fact-based</strong>&nbsp;: que des faits, pas d'émotion.</li>
+        <li>Se focaliser sur <strong>le problème, pas les personnes</strong> (pas de chasse aux sorcières) → dynamique de confiance et de transparence.</li>
+        <li>Proportionné au risque associé.</li>
+      </ul>
+
+      <h3 id="classification">Classification du risque des observations (GMP, GUI-0023)</h3>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Niveau</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td class="c"><span class="tag-no">Risque 1</span></td><td>Critique</td><td>Situation susceptible de produire un produit non conforme ou un risque sanitaire immédiat/latent&nbsp;; <strong>toute fraude, falsification</strong> de produits ou de données.</td></tr>
+          <tr><td class="c"><span class="tag-mid">Risque 2</span></td><td>Majeur</td><td>Peut produire un médicament ne respectant pas constamment son AMM. Peut être <strong>requalifié en Risque 1</strong>.</td></tr>
+          <tr><td class="c"><span class="tag-ok">Risque 3</span></td><td>Autre</td><td>Ni critique ni majeur, mais un écart par rapport aux GMP.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h4>Les étapes de l'investigation</h4>
+      <div class="flow">
+        <div class="step"><span class="n">1</span><b>Identifier</b><span>Toutes les causes racines potentielles, objectivement.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">2</span><b>Évaluer</b><span>La pertinence de chacune.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">3</span><b>Identifier</b><span>La (les) cause(s) assignée(s) ou la plus probable.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">4</span><b>Vérifier</b><span>L'hypothèse&nbsp;: tous les faits soutiennent la conclusion (consistency check).</span></div>
+      </div>
+
+      <h3 id="outils">Outils d'investigation</h3>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Outil</th><th>Principe</th><th>Quand</th></tr></thead>
+        <tbody>
+          <tr><td><strong>5 pourquoi (5 why's)</strong></td><td>Demander « pourquoi&nbsp;? » successivement pour creuser jusqu'à la cause racine.</td><td>Problème simple, mono-factoriel.</td></tr>
+          <tr><td><strong>Diagramme d'Ishikawa</strong> (arête de poisson)</td><td>Classe les causes selon la méthode <strong>5M</strong> (ou 6M)&nbsp;: Main-d'œuvre, Matière, Matériel, Méthode, Milieu (+ Mesure).</td><td>Problème multi-factoriel.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box tip">
+        <div class="box-title">Bien choisir l'outil</div>
+        <p>L'outil se choisit selon la <strong>complexité</strong> du problème (mono- ou multi-factoriel) et les <strong>données disponibles</strong>. Règle d'or&nbsp;: <strong>ne pas sur-dimensionner ni sur-simplifier</strong> (« don't over-kill nor over-simplify »).</p>
+      </div>
+    </section>
+
+    <section id="oos">
+      <h2>2.3 Investigation d'un résultat hors spécification (OOS)</h2>
+      <p>L'évaluation des résultats de labo relève de la <strong>responsabilité de l'analyste</strong>&nbsp;: le résultat est-il dans les spécifications enregistrées&nbsp;? dans la tendance/plage attendue&nbsp;? La conclusion doit être <strong>vérifiée par le superviseur</strong> (double-check). La criticité de l'investigation OOS a été révélée par le <strong>cas Barr</strong>.</p>
+
+      <div class="box def">
+        <div class="box-title">Trois notions à distinguer</div>
+        <dl class="kv" style="margin:6px 0 0">
+          <dt>OOS</dt><dd><strong>Out-Of-Specification</strong>&nbsp;: résultat hors des spécifications / critères d'acceptation établis.</dd>
+          <dt>OOT</dt><dd><strong>Out-Of-Trend</strong>&nbsp;: valeur individuelle qui ne suit pas la tendance attendue (peut être <em>dans</em> les specs).</dd>
+          <dt>OO-atypique</dt><dd>Résultat de stabilité qui ne suit pas la tendance attendue par rapport aux autres lots ou aux résultats antérieurs.</dd>
+        </dl>
+      </div>
+
+      <h4>Cadre réglementaire</h4>
+      <ul>
+        <li><strong>FDA</strong>&nbsp;: guidance « Investigation OOS Test Results » (oct. 2006, révisée mai 2022). S'applique au testing (bio)chimique, <strong>pas aux essais biologiques</strong>.</li>
+        <li><strong>Europe</strong>&nbsp;: pas de guidance spécifique, mais Eudralex Vol. IV §6.32 (tout OOS / tendance négative significative doit être investigué et rapporté aux autorités).</li>
+        <li><strong>UK</strong>&nbsp;: guidance MHRA, complémentaire au document FDA.</li>
+      </ul>
+
+      <div class="box exam">
+        <div class="box-title">Examen 2025 — Partie 3.3 (/10) · Règles fondamentales de l'OOS</div>
+        <p>« Décrivez les grandes étapes de l'investigation d'un résultat non-conforme (OOS). » Les <strong>ground rules</strong> à citer&nbsp;:</p>
+        <ul style="margin:6px 0 0">
+          <li>Investigation <strong>documentée obligatoire</strong>.</li>
+          <li><strong>Fact-based</strong> — ne pas sauter aux conclusions.</li>
+          <li>Un simple/unique <strong>re-test ne peut PAS invalider</strong> un OOS.</li>
+          <li>L'investigation OOS est <strong>prioritaire</strong> sur les autres tâches.</li>
+          <li><strong>Aucun enregistrement</strong> lié à l'incident ne peut être jeté.</li>
+          <li>Toute décision sur le produit (libération) doit être <strong>documentée et justifiée</strong>.</li>
+          <li>Rejeter le lot/résultat <strong>n'annule pas</strong> le besoin d'investigation&nbsp;!</li>
+          <li>L'investigation doit être <strong>étendue aux autres lots</strong> si nécessaire.</li>
+        </ul>
+      </div>
+
+      <h3 id="phases">Le déroulé des phases</h3>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Phase</th><th>Qui / Quoi</th><th>Objectif</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Phase Ia</strong></td><td>Analyste</td><td>Y a-t-il une <strong>erreur évidente</strong> due à des circonstances externes (panne de courant, échantillon renversé détecté avant de générer la donnée)&nbsp;? Si oui, cela évite la phase Ib.</td></tr>
+          <tr><td><strong>Phase Ib</strong> — Lab Investigation</td><td>Analyste + superviseur (checklist)</td><td>Revue <strong>données / équipement / analyse</strong> uniquement. Les re-mesures ne démarrent qu'après un <strong>plan d'hypothèse documenté</strong> (peut inclure la solution-mère d'origine, mais <strong>pas</strong> une nouvelle préparation à partir de l'échantillon → ça, c'est du re-test).</td></tr>
+          <tr><td>↳ <em>Sortie phase 1</em></td><td>Cause racine assignable trouvée</td><td>Résultat original <strong>invalidé</strong> → on répète l'analyse (même échantillon, même procédure) → on évalue l'impact sur les autres lots et sur l'état de validation.</td></tr>
+          <tr><td><strong>Phase II</strong> — Full-scale</td><td>Instructions écrites & approuvées</td><td>Si la phase I ne révèle <strong>pas</strong> d'erreur labo assignable. Une <strong>investigation fabrication</strong> est lancée d'abord. Tests additionnels selon un <strong>plan de re-test prédéfini</strong>, par un <strong>autre analyste</strong> au moins aussi qualifié.</td></tr>
+          <tr><td><strong>Phase III</strong></td><td>QC + QA</td><td>Revue de l'ensemble (fabrication + labo + validation). Conclusion détaillée, décision de disposition du lot, impact sur les autres lots / études de stabilité. <strong>Une décision de rejet ne peut pas être annulée</strong> par des tests ultérieurs.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box note">
+        <div class="box-title">Sortie d'investigation</div>
+        <p>Une investigation OOS aboutit normalement à l'une de ces trois causes&nbsp;: une <strong>erreur de laboratoire</strong>, un <strong>incident/erreur en production</strong>, ou un <strong>problème de méthode</strong> (capabilité, validation…).</p>
+      </div>
+      <div class="box trap">
+        <div class="box-title">Erreur humaine rare = signal d'alarme</div>
+        <p>Les erreurs de laboratoire (« erreurs humaines ») doivent être <strong>rares</strong>. Sinon, ce sont des signes de <strong>formation inadéquate</strong> ou de <strong>maintenance / qualification / performance d'équipement inappropriée</strong>. (→ voir 2.5)</p>
+      </div>
+    </section>
+
+    <section id="retest">
+      <h2>2.4 Retest, re-sample & moyennage</h2>
+      <h4>Re-test</h4>
+      <p>Refaire le test en utilisant la matière de l'échantillon d'origine (si non compromise et disponible), <strong>uniquement</strong> si aucune cause assignable n'a été trouvée lors de l'investigation fabrication / échec d'essai. Un <strong>second analyste</strong> au moins aussi expérimenté doit le réaliser.</p>
+      <h4>Re-sample (re-échantillonnage)</h4>
+      <p>Prélever un <strong>nouvel échantillon</strong> du lot/matière d'origine. Doit <strong>rarement</strong> arriver. Possible si quantité insuffisante, si l'échantillon initial n'était pas représentatif, ou en cas d'erreur tracée / intégrité compromise. Nécessite une <strong>justification scientifique solide</strong> et l'accord de la QA.</p>
+      <h4>Moyennage (averaging)</h4>
+      <ul>
+        <li>Peut donner des résultats plus exacts, mais <strong>cache la variabilité</strong> entre résultats individuels → tous les résultats individuels doivent normalement être rapportés.</li>
+        <li><strong>Interdit</strong> quand le test mesure la variabilité (uniformité de teneur, de mélange).</li>
+        <li>FDA&nbsp;: on ne peut <strong>pas moyenner un OOS avec des résultats conformes</strong> pour obtenir une moyenne « passante ». Pas de test d'outlier pour les dosages chimiques.</li>
+        <li>Le moyennage doit être <strong>spécifié par la procédure d'investigation</strong>.</li>
+      </ul>
+
+      <h4>La logique statistique du re-test (table à comprendre)</h4>
+      <p>Pour un <strong>produit manufacturé</strong> dont la vraie valeur est <em>à la spécification</em>, chaque test a 50&nbsp;% de chances de passer. Le critère&nbsp;: <strong>toutes</strong> les valeurs de re-test doivent être dans les specs pour accepter le lot.</p>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>n (tests)</th><th>P(accepté) si lot à la spec</th><th>P(rejeté)</th></tr></thead>
+        <tbody>
+          <tr><td class="c">1</td><td class="c">50,0 %</td><td class="c">50,0 %</td></tr>
+          <tr><td class="c">3</td><td class="c">12,5 %</td><td class="c">87,5 %</td></tr>
+          <tr><td class="c"><strong>5</strong></td><td class="c"><strong>3,1 %</strong></td><td class="c"><strong>96,9 %</strong></td></tr>
+          <tr><td class="c">10</td><td class="c">0,1 %</td><td class="c">99,9 %</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="kv">
+        <dt>P(rejeter un bon lot)</dt><dd>= <strong>risque fabricant</strong></dd>
+        <dt>P(accepter un mauvais lot)</dt><dd>= <strong>risque patient</strong></dd>
+      </div>
+      <p>Un minimum de <strong>n = 5</strong> est généralement accepté pour un produit manufacturé. <em>En R&D</em> (où la conformité importe moins), la logique change&nbsp;: on cherche à réduire l'<strong>intervalle de confiance</strong> autour de la moyenne&nbsp;; la réduction la plus forte est obtenue en passant de n=2 à <strong>n=3</strong> (≈ 72&nbsp;% de réduction d'erreur).</p>
+
+      <div class="box exam">
+        <div class="box-title">Examen 2025 — Partie 4.2 (/5)</div>
+        <p>« Lors de l'investigation d'un OOS pour la libération d'une spécialité, le labo ne trouve pas de cause assignable et veut faire un <strong>retest (n=3)</strong> pour confirmer la qualité du lot. Est-ce acceptable&nbsp;? »</p>
+        <p><strong>Non, pas tel que formulé.</strong> Points à développer&nbsp;:</p>
+        <ul style="margin:6px 0 0">
+          <li>Un re-test ne sert <strong>pas à faire disparaître un OOS</strong>&nbsp;: un re-test simple ne peut jamais invalider un OOS. Sans cause assignable, le <strong>résultat OOS reste valide</strong>.</li>
+          <li>Le re-test doit s'inscrire dans un <strong>plan d'hypothèse prédéfini et documenté</strong>, exécuté par un <strong>autre analyste</strong> qualifié — pas pour « confirmer » la qualité.</li>
+          <li>Pour un produit manufacturé à la spec, c'est plutôt <strong>n=5</strong> qui est attendu (n=3 relève de la logique R&D de réduction de l'IC, pas de la libération de lot). <strong>Toutes</strong> les valeurs doivent être dans les specs.</li>
+          <li>Interdit de <strong>moyenner</strong> l'OOS avec des résultats conformes.</li>
+          <li>Tant qu'aucune cause assignable n'est trouvée → le lot ne peut être libéré sur la seule base du re-test&nbsp;; toute décision doit être documentée et justifiée.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="her">
+      <h2>2.5 L'erreur humaine (Human Error Reduction)</h2>
+      <p>L'analyse des causes racines remonte le plus souvent à l'<strong>erreur humaine</strong> (plus de 50&nbsp;% selon une enquête BioPhorum). La réaction la plus fréquente est de <strong>reformer les personnes</strong> (leur faire relire la SOP). <strong>Problème&nbsp;: ça ne marche pas.</strong> Les preuves montrent que les erreurs se répètent dans <strong>47&nbsp;% des cas</strong>.</p>
+      <h4>Les bonnes règles de gestion de l'erreur humaine</h4>
+      <ul>
+        <li><strong>Éduquer</strong> les gens à la science de l'erreur humaine.</li>
+        <li>Encourager un <strong>climat de révélation</strong> des erreurs (au lieu de les cacher).</li>
+        <li><strong>Tracer</strong> les erreurs pour identifier et analyser les tendances.</li>
+        <li>Adopter des techniques d'investigation efficaces pour établir les vraies causalités.</li>
+      </ul>
+      <div class="box exam">
+        <div class="box-title">Examen 2025 — Partie 4.1 (/5)</div>
+        <p>« La cause racine identifiée est une erreur humaine. Le plan CAPA propose de <strong>reformer les opérateurs</strong>. Est-ce acceptable&nbsp;? »</p>
+        <p><strong>Non — c'est insuffisant / inefficace.</strong> Arguments&nbsp;:</p>
+        <ul style="margin:6px 0 0">
+          <li>« Reformer » est la CA la plus courante mais elle <strong>n'éradique pas</strong> le problème (récidive ≈ 47 %).</li>
+          <li>« Erreur humaine » n'est <strong>pas une vraie cause racine</strong>&nbsp;: il faut creuser <em>pourquoi</em> l'erreur a été possible (procédure ambiguë, équipement, conception, charge de travail…).</li>
+          <li>Des erreurs humaines fréquentes sont le signe d'une <strong>formation inadéquate</strong> ou d'un <strong>équipement mal qualifié/maintenu</strong>.</li>
+          <li>Une bonne CAPA vise le <strong>système</strong>&nbsp;: simplification/clarification de la procédure, dispositifs anti-erreur (poka-yoke), automatisation, climat de transparence, vérification de l'efficacité de la formation (pas juste « relire la SOP »).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="capa">
+      <h2>2.6 Les 3 types de CAPA</h2>
+      <p>Un système <strong>CAPA</strong> (Corrective Actions &amp; Preventive Actions) solide soutient l'amélioration continue. « On apprend plus de l'échec que du succès. » Le cours distingue précisément <strong>trois</strong> types d'action&nbsp;:</p>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Définition</th><th>But</th><th>Exemple</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Correction</strong></td><td>Action pour <strong>éliminer une non-conformité détectée</strong> (peut accompagner une action corrective).</td><td>Réparer l'ici-et-maintenant.</td><td>Rework, regrade&nbsp;; refaire le lot non conforme&nbsp;; corriger une étiquette erronée.</td></tr>
+          <tr><td><strong>Action corrective</strong></td><td>Action pour éliminer/minimiser la <strong>cause d'une non-conformité détectée</strong>.</td><td>Empêcher la <strong>récurrence</strong>.</td><td>Réviser la procédure ambiguë qui a causé l'erreur&nbsp;; recalibrer et requalifier l'appareil défaillant.</td></tr>
+          <tr><td><strong>Action préventive</strong></td><td>Action pour éliminer/minimiser la cause d'une non-conformité <strong>potentielle</strong>.</td><td>Empêcher la <strong>première occurrence</strong>.</td><td>Étendre la nouvelle procédure aux autres lignes avant qu'un problème ne survienne&nbsp;; ajouter un contrôle préventif suite à une tendance.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box trap">
+        <div class="box-title">Ne pas confondre</div>
+        <p><strong>Correction</strong> = on répare le défaut. <strong>Corrective</strong> = on attaque la cause d'un défaut <em>déjà survenu</em> (récurrence). <strong>Préventive</strong> = on attaque la cause d'un défaut <em>pas encore survenu</em> (occurrence). Le mot-clé qui les sépare&nbsp;: <em>détectée</em> (corrective) vs <em>potentielle</em> (préventive).</p>
+      </div>
+      <div class="box exam">
+        <div class="box-title">Examen 2025 — Partie 3.1 (/5)</div>
+        <p>« Quels sont les 3 grands types d'actions correctives (CAPA)&nbsp;? Illustrez par un exemple concret. » → <strong>Correction</strong>, <strong>Action corrective</strong>, <strong>Action préventive</strong> (cf. tableau ci-dessus, avec un exemple pour chaque).</p>
+      </div>
+    </section>
+
+    <section id="change">
+      <h2>2.7 Change Control (maîtrise des changements)</h2>
+      <div class="box def">
+        <div class="box-title">Définition — Change Control</div>
+        <p>Un <strong>système formel</strong> par lequel des représentants qualifiés des disciplines appropriées examinent les <strong>changements proposés ou réels</strong> qui pourraient affecter l'<strong>état validé</strong> des installations, systèmes, équipements ou processus. Le but&nbsp;: déterminer les actions nécessaires pour <strong>maintenir le système en état validé</strong>, et le documenter.</p>
+      </div>
+      <div class="box exam">
+        <div class="box-title">Examen 2025 — Partie 2.7 (QCM)</div>
+        <p>La bonne réponse correspond <strong>exactement</strong> à cette définition (« système formel par lequel des représentants qualifiés… examinent les changements proposés qui pourraient affecter l'état validé… »). Les distracteurs (« meilleure manière de gérer une modif », « évaluation des événements inattendus » = ça c'est plutôt la gestion d'incident, « accompagnement du changement organisationnel » = change <em>management</em> RH) sont faux.</p>
+      </div>
+      <h4>But</h4>
+      <ul>
+        <li>Empêcher les changements <strong>non voulus, non approuvés, non intentionnels</strong> sur des processus validés.</li>
+        <li>Créer une procédure structurée&nbsp;: tout changement est conçu, revu, évalué (risque + impact réglementaire), approuvé et documenté.</li>
+        <li>Garantir une implémentation correcte et conforme aux cGMP.</li>
+      </ul>
+      <div class="box trap">
+        <div class="box-title">Le revers</div>
+        <p>Quand le processus de change control est <strong>trop complexe / lourd</strong>, les employés inventent des <strong>contournements</strong> (« go-around »). Échecs fréquents&nbsp;: ne pas suivre la procédure, mal décrire le changement, oublier l'évaluation de risque, ne pas inclure les utilisateurs, oublier des tâches (dont la <strong>formation</strong>).</p>
+      </div>
+      <div class="box ex">
+        <div class="box-title">Exemples vécus (cours)</div>
+        <p><strong>Le lot « vert »</strong>&nbsp;: entre deux lots de validation, on a fait chromer la pale de l'agitateur du sécheur → l'API a réagi avec le chrome → lot vert au lieu de blanc → échec (défaut d'apparence).<br>
+        <strong>Pommade</strong>&nbsp;: ajout d'un mur pour séparer une salle de production (travail fait le week-end) → 2 semaines plus tard, lots rejetés pour contamination microbiologique (toutes les entrées d'air d'un côté, sorties de l'autre → circulation d'air inadéquate).</p>
+      </div>
+    </section>
+
+    <section id="risk">
+      <h2>2.8 Gestion du risque (ICH Q9)</h2>
+      <p>La <strong>gestion du risque qualité</strong> consiste à&nbsp;: connaître ses processus, identifier les <strong>paramètres critiques</strong>, et <strong>concentrer les ressources</strong> sur ce qui compte vraiment.</p>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>C'est une <strong>question de priorités → hiérarchisation du risque</strong>. Au fur et à mesure qu'on identifie des risques, on prend des actions et on <strong>anticipe</strong>. Approche <strong>proactive</strong> (≠ subir).</p>
+      </div>
+
+      <div class="box def">
+        <div class="box-title">Risque vs Issue</div>
+        <dl class="kv" style="margin:6px 0 0">
+          <dt>Risque</dt><dd>Événement <strong>futur incertain</strong> qui, s'il survient, pourrait affecter l'atteinte des objectifs qualité. = <strong>probabilité d'occurrence × sévérité</strong> du dommage (ISO/IEC Guide 51).</dd>
+          <dt>Issue</dt><dd>Événement/situation <strong>en cours</strong> affectant <em>déjà</em> un produit (en cours &amp; négatif).</dd>
+        </dl>
+      </div>
+      <div class="box note">
+        <div class="box-title">Note du cours — 3ᵉ dimension</div>
+        <p>On ajoute souvent la <strong>détectabilité</strong>&nbsp;: <strong>plus un risque est détectable, plus le risque (résiduel) est faible</strong>. Dans ce cas, on multiplie les <strong>3 dimensions</strong> (occurrence × sévérité × détectabilité) pour déterminer le niveau de risque. On peut agir sur chacune&nbsp;: diminuer l'occurrence/gravité, augmenter la détectabilité.</p>
+      </div>
+
+      <h4>La gestion du risque doit être…</h4>
+      <ul>
+        <li><strong>Systématique, scientifique, fondée sur les données</strong> (réduit la subjectivité).</li>
+        <li>Permettre de <strong>classer (rank)</strong> les risques → prioriser.</li>
+        <li>Améliorer la prise de décision.</li>
+        <li><strong>Documentée</strong> (communication + gestion des connaissances).</li>
+      </ul>
+      <div class="box trap">
+        <div class="box-title">À retenir absolument</div>
+        <p>Le niveau de <strong>risque résiduel ne doit pas (et ne peut pas) être zéro&nbsp;!</strong></p>
+      </div>
+
+      <h4>Outils d'analyse de risque</h4>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Outil</th><th>Adapté à</th></tr></thead>
+        <tbody>
+          <tr><td><strong>FMEA</strong> (Failure Mode and Effects Analysis)</td><td>Les <strong>équipements</strong>.</td></tr>
+          <tr><td><strong>HACCP</strong> (Hazard Analysis and Critical Control Point)</td><td>Les <strong>processus</strong>.</td></tr>
+          <tr><td><strong>FTA</strong> (Fault Tree Analysis)</td><td>Analyse de défaillances par arbre.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>Aucun outil n'est universel&nbsp;: <strong>toujours adapter l'outil au contexte / au risque</strong> avant de le choisir.</p>
+      </div>
+    </section>
+
+    <section id="recap">
+      <h2>2.9 À retenir</h2>
+      <ul>
+        <li><strong>Investigation</strong>&nbsp;: QQOQCCP, fact-based, en équipe, on ne saute pas aux conclusions. Outils&nbsp;: 5 pourquoi (simple), Ishikawa 5M (complexe).</li>
+        <li><strong>OOS</strong>&nbsp;: investigation documentée obligatoire&nbsp;; un simple re-test n'invalide jamais un OOS&nbsp;; phases Ia/Ib → II → III.</li>
+        <li><strong>Re-test</strong>&nbsp;: plan prédéfini, autre analyste&nbsp;; n=5 (produit manufacturé), n=3 (logique R&D / IC). Jamais moyenner un OOS avec du conforme.</li>
+        <li><strong>Erreur humaine</strong>&nbsp;: « reformer » seul ne suffit pas (récidive 47 %)&nbsp;; viser le système.</li>
+        <li><strong>3 CAPA</strong>&nbsp;: Correction / Action corrective (récurrence) / Action préventive (occurrence potentielle).</li>
+        <li><strong>Change control</strong>&nbsp;: système formel protégeant l'<em>état validé</em>.</li>
+        <li><strong>Risque</strong> = occurrence × sévérité (× détectabilité)&nbsp;; proactif&nbsp;; résiduel jamais nul&nbsp;; FMEA (équipement) / HACCP (process).</li>
+      </ul>
+    </section>
+
+    <div class="foot-nav">
+      <a href="01-qualite.html"><span class="dir">◀ Précédent</span><span class="ttl">Ch. 1 — Qualité & Management</span></a>
+      <a class="next" href="03-normes.html"><span class="dir">Suivant ▶</span><span class="ttl">Ch. 3 — Les normes applicables</span></a>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

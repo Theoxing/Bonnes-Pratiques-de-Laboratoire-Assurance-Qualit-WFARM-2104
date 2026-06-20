@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.11 — Validation des méthodes & règles de Westgard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-chapter="11">
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<button class="menu-toggle" id="menuToggle">☰ Sommaire</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="home-link">← Accueil</a>
+      <div class="course-tag">WFARM2104 · Book 3</div>
+    </div>
+    <h2>Chapitre 11</h2>
+    <nav><ul class="toc">
+      <li><a href="#cycle">11.1 Cycle de vie d'une méthode ⭐</a></li>
+      <li><a href="#triggers" class="sub">Déclencheurs de retour</a></li>
+      <li><a href="#sst">11.2 Les SST ⭐</a></li>
+      <li><a href="#parametres">11.3 Paramètres de validation (ICH Q2)</a></li>
+      <li><a href="#precision" class="sub">Les 3 niveaux de précision</a></li>
+      <li><a href="#linearite">11.4 Examen 2025 : linéarité & exactitude ⭐</a></li>
+      <li><a href="#westgard">11.5 Les règles de Westgard ⭐⭐</a></li>
+      <li><a href="#arbre" class="sub">L'arbre décisionnel</a></li>
+      <li><a href="#trending">11.6 QC program & trending</a></li>
+      <li><a href="#recap">11.7 À retenir</a></li>
+    </ul></nav>
+    <div class="chapter-nav">
+      <a href="10-qualification.html">← Chapitre 10</a>
+      <a href="index.html">Retour à l'accueil →</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="chapter-header">
+      <div class="kicker">Book 3 · Éléments du système qualité</div>
+      <h1>Chapitre 11 — Validation des méthodes & Westgard</h1>
+      <p class="lede">Le chapitre final, et le plus dense. Une méthode analytique a un <strong>cycle de vie</strong>&nbsp;; on en démontre les performances par la <strong>validation (ICH Q2)</strong>&nbsp;; on contrôle sa stabilité dans le temps avec les <strong>SST</strong> et les <strong>règles de Westgard</strong>. Trois exercices d'examen sortent d'ici.</p>
+      <div class="slides-ref">Diapositives 269 à 306</div>
+    </header>
+
+    <section id="cycle">
+      <h2>11.1 ⭐ Le cycle de vie d'une méthode analytique</h2>
+      <div class="box exam">
+        <div class="box-title">Examen — le cycle de vie (Partie 3, Q4, /10)</div>
+        <p>Savoir énoncer et expliquer les étapes <strong>dans l'ordre</strong>.</p>
+      </div>
+      <div class="flow">
+        <div class="step"><div class="n">1</div><b>ATP</b><span>Analytical Target Profile</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">2</div><b>Screening & sélection</b><span>plateforme : chromato / immuno / spectro</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">3</div><b>Development</b><span>optimisation, test protocol</span></div>
+      </div>
+      <div class="flow">
+        <div class="step"><div class="n">4</div><b>Qualification</b><span>évaluer les performances, capacité à supporter la spec</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">5</div><b>Validation</b><span>confirmer les performances, supporter les critères d'acceptation</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">6</div><b>Life-cycle management</b><span>monitorer dans le temps</span></div>
+      </div>
+      <div class="box def">
+        <div class="box-title">Définition — ATP (Analytical Target Profile)</div>
+        <p>Profil-cible analytique&nbsp;: il définit <strong>en amont</strong> ce que la méthode doit être capable de mesurer et avec quelle performance (l'équivalent du «&nbsp;cahier des charges&nbsp;» de la méthode).</p>
+      </div>
+      <div class="box trap">
+        <div class="box-title">Rappel — qualification ≠ validation</div>
+        <p>La <strong>qualification</strong> évalue si la méthode <em>peut</em> supporter la spécification&nbsp;; la <strong>validation</strong> <em>confirme</em> les performances vis-à-vis des critères d'acceptation. La validation s'appuie sur la qualification.</p>
+      </div>
+
+      <h3 id="triggers">Les 4 déclencheurs de retour dans le cycle</h3>
+      <p>Quatre situations ramènent une méthode dans son cycle (re-développement / re-validation)&nbsp;:</p>
+      <ol>
+        <li>Un <strong>changement de spécification</strong>.</li>
+        <li>Un <strong>changement de procédé ou de produit</strong>.</li>
+        <li>Une <strong>modification de la procédure analytique</strong>.</li>
+        <li>Une <strong>dérive de performance</strong> constatée.</li>
+      </ol>
+    </section>
+
+    <section id="sst">
+      <h2>11.2 ⭐ Les SST (System Suitability Tests)</h2>
+      <div class="box def">
+        <div class="box-title">Définition — SST (USP &lt;1058&gt;)</div>
+        <p>Tests d'aptitude du système qui vérifient que <strong>le système analytique performe selon les critères</strong> au moment de l'analyse. Ils sont <strong>réalisés avec les analyses d'échantillons</strong> (en même temps) et <strong>confirment la validité des données générées</strong> à ce moment précis.</p>
+      </div>
+      <p>Paramètres SST typiques (en chromatographie)&nbsp;: <span class="pill alt">coefficient de corrélation de la courbe</span> <span class="pill alt">répétabilité</span> <span class="pill alt">résolution (Rs)</span> <span class="pill alt">asymétrie des pics (As)</span> <span class="pill alt">RRT</span> <span class="pill alt">plateaux théoriques (N)</span>.</p>
+
+      <div class="box exam">
+        <div class="box-title">Examen — SST non atteints en HPLC (Partie 4, Q4)</div>
+        <p>Si les critères SST <strong>ne sont pas atteints</strong> au cours d'une analyse HPLC&nbsp;:</p>
+        <ul>
+          <li>L'analyse en cours est <strong>INVALIDE / non exploitable</strong> (les données ne sont pas fiables).</li>
+          <li>Il faut <strong>investiguer et corriger</strong> le système.</li>
+          <li>Puis <strong>refaire l'analyse</strong>. On ne rapporte <strong>pas</strong> les résultats obtenus.</li>
+        </ul>
+      </div>
+      <div class="box def">
+        <div class="box-title">Control sample & validation statistique</div>
+        <p>Un <strong>control sample hors plage</strong> → <strong>rejeter toute la session</strong>. Les limites de contrôle sont <strong>provisoires après 6 déterminations</strong> et <strong>validées après 25-30 valeurs</strong>.</p>
+      </div>
+    </section>
+
+    <section id="parametres">
+      <h2>11.3 Les paramètres de validation (ICH Q2(R1))</h2>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Paramètre</th><th>Ce qu'il démontre</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Spécificité</strong></td><td>Évaluer l'analyte <strong>en présence d'autres composants</strong> (matrice, impuretés)</td></tr>
+          <tr><td><strong>Exactitude (accuracy / justesse / trueness)</strong></td><td>Proximité entre la valeur trouvée et la <strong>valeur vraie</strong></td></tr>
+          <tr><td><strong>Précision</strong></td><td>Dispersion des résultats (voir 3 niveaux ci-dessous)</td></tr>
+          <tr><td><strong>LOD</strong></td><td>Limite de <strong>détection</strong>&nbsp;: détecté mais <strong>pas quantifié</strong></td></tr>
+          <tr><td><strong>LOQ</strong></td><td>Limite de <strong>quantification</strong>&nbsp;: quantifié avec précision/exactitude</td></tr>
+          <tr><td><strong>Linéarité</strong></td><td>Résultats <strong>directement proportionnels</strong> à la concentration</td></tr>
+          <tr><td><strong>Range (intervalle)</strong></td><td>Intervalle où précision, exactitude et linéarité sont démontrées</td></tr>
+          <tr><td><strong>Robustesse</strong></td><td><strong>Insensibilité</strong> à de petites variations délibérées des conditions</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>L'approche moderne dite «&nbsp;<strong>erreur totale</strong>&nbsp;» combine biais et précision en <strong>profils d'exactitude</strong>.</p>
+
+      <h3 id="precision">Les 3 niveaux de précision</h3>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Niveau</th><th>Définition</th><th>Ce qui varie</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Répétabilité</strong></td><td>Intra-assay</td><td>Mêmes conditions, court intervalle</td></tr>
+          <tr><td><strong>Précision intermédiaire</strong></td><td>Intra-laboratoire</td><td>Jours, analystes, équipements <strong>différents</strong> (même labo)</td></tr>
+          <tr><td><strong>Reproductibilité</strong></td><td>Inter-laboratoires</td><td>Labos <strong>différents</strong></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="linearite">
+      <h2>11.4 ⭐ Examen 2025 — validation : linéarité & exactitude (Partie 6, /10)</h2>
+
+      <h3>Volet linéarité</h3>
+      <div class="box exam">
+        <div class="box-title">Examen — données & lecture</div>
+        <p><strong>Méthodologie&nbsp;:</strong> 6 niveaux de concentration couvrant 60 à 140 % de la valeur cible.</p>
+        <p><strong>Résultats fournis&nbsp;:</strong> droite y = 0,0193x − 0,0039&nbsp;; R² = 1&nbsp;; intercept = −0,004 avec un test t = −5,166 et <strong>p = 0,007</strong>.</p>
+        <p><strong>Interprétation attendue&nbsp;:</strong> le R² = 1 indique une excellente corrélation, <strong>MAIS</strong> l'intercept est <strong>significativement différent de 0</strong> (p = 0,007 &lt; 0,05). Conséquence&nbsp;: le modèle de calibration doit utiliser une <strong>régression linéaire avec intercept</strong> — on ne peut <strong>pas forcer la droite par zéro</strong>.</p>
+      </div>
+      <div class="box trap">
+        <div class="box-title">Le piège classique du R²</div>
+        <p>Un <strong>R² parfait ne suffit pas</strong> à valider la linéarité&nbsp;: il faut aussi vérifier que l'<strong>intercept n'est pas significativement ≠ 0</strong>. Ici il l'est → il faut en tenir compte dans le modèle de quantification.</p>
+      </div>
+
+      <h3>Volet exactitude (accuracy)</h3>
+      <div class="box exam">
+        <div class="box-title">Examen — données & lecture</div>
+        <p><strong>Résultats fournis&nbsp;:</strong> % de recouvrement moyen = <strong>98,06 %</strong>&nbsp;; test de <strong>Cochran C = 0,40 &lt; 0,87</strong> (OK)&nbsp;; <strong>ANOVA F = 1,52, p = 0,29 &lt; 5,14</strong> (pas de différence significative entre niveaux).</p>
+        <p><strong>Interprétation attendue&nbsp;:</strong></p>
+        <ul>
+          <li>Le test de <strong>Cochran</strong> teste l'<strong>homogénéité des variances</strong> entre niveaux → variances homogènes (OK).</li>
+          <li>L'<strong>ANOVA</strong> ne révèle <strong>pas de différence significative</strong> entre les niveaux de concentration (justesse cohérente sur le range).</li>
+          <li>Le recouvrement ~<strong>98 % &lt; 100 %</strong> traduit un <strong>biais systématique négatif</strong> (≈ −2 %)&nbsp;: la méthode <strong>sous-estime légèrement</strong>. À <strong>évaluer vis-à-vis des critères d'acceptation</strong> (souvent ±2 % est acceptable, mais cela dépend de la spec).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="westgard">
+      <h2>11.5 ⭐⭐ Les règles de Westgard</h2>
+      <p>Les règles de Westgard sont un outil de <strong>contrôle statistique de processus (SPC)</strong> appliqué au QC. On porte les valeurs des échantillons de contrôle sur une <strong>carte de Levey-Jennings</strong> (moyenne ± 1s, 2s, 3s) et on applique un jeu de règles pour décider si la série est <strong>acceptée</strong> ou <strong>rejetée</strong>.</p>
+
+      <div class="box exam">
+        <div class="box-title">Examen — les 6 règles (Partie 5, Q2, /10)</div>
+        <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Règle</th><th>Violée quand…</th><th>Type d'erreur / rôle</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1₂ₛ</strong></td><td>1 point au-delà de ±2s</td><td><strong>Avertissement</strong> (déclenche l'inspection, ne rejette pas seul)</td></tr>
+            <tr><td><strong>1₃ₛ</strong></td><td>1 point au-delà de ±3s</td><td>Rejet — erreur <strong>aléatoire</strong></td></tr>
+            <tr><td><strong>2₂ₛ</strong></td><td>2 points consécutifs du <strong>même côté</strong> &gt; 2s</td><td>Rejet — erreur <strong>systématique</strong></td></tr>
+            <tr><td><strong>R₄ₛ</strong></td><td>1 point &gt; +2s ET un autre &lt; −2s dans le <strong>même run</strong> (range &gt; 4s)</td><td>Rejet — erreur aléatoire (<strong>within-run uniquement</strong>)</td></tr>
+            <tr><td><strong>4₁ₛ</strong></td><td>4 points consécutifs du même côté &gt; 1s</td><td>Rejet — erreur systématique</td></tr>
+            <tr><td><strong>8x̄ / 10x̄</strong></td><td>8 (ou 10) points consécutifs du même côté de la moyenne</td><td>Rejet — <strong>dérive</strong> (proba 1/2ⁿ)</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="box trap">
+        <div class="box-title">Les deux pièges à ne pas confondre</div>
+        <ul>
+          <li><strong>1₂ₛ</strong> = simple <strong>alerte</strong> (orange)&nbsp;: à elle seule, elle ne rejette <strong>pas</strong>. Elle déclenche l'examen des autres règles.</li>
+          <li><strong>R₄ₛ</strong> = <strong>within-run only</strong>&nbsp;: il faut un point au-dessus de +2s ET un autre en-dessous de −2s <strong>dans le même run</strong> (l'étendue dépasse 4s).</li>
+        </ul>
+      </div>
+
+      <h3 id="arbre">L'arbre décisionnel de Westgard</h3>
+      <div class="box def">
+        <div class="box-title">Logique de l'arbre (slide 302)</div>
+        <div class="flow" style="flex-direction:column;align-items:stretch">
+          <div class="step"><b>1. Données de contrôle → 1₂ₛ&nbsp;?</b><span>Un point dépasse-t-il ±2s&nbsp;?</span></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>NON →</b> <span class="tag-ok">IN-CONTROL / ACCEPT</span> (on accepte la série)</div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>OUI →</b> vérifier en séquence&nbsp;: 1₃ₛ → 2₂ₛ → R₄ₛ → 4₁ₛ → 10x̄</div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>Un seul «&nbsp;OUI&nbsp;» →</b> <span class="tag-no">OUT-OF-CONTROL / REJECT</span></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>Tous «&nbsp;NON&nbsp;» →</b> <span class="tag-ok">ACCEPT</span></div>
+        </div>
+      </div>
+
+      <div class="box exam">
+        <div class="box-title">Examen 2025 — la carte de contrôle (Partie 5.2)</div>
+        <p>On vous fournit une carte de Levey-Jennings (moyenne 50 µg/mL&nbsp;; lignes <strong>oranges = ±2 SD</strong> = alerte&nbsp;; lignes <strong>rouges = ±3 SD</strong> = action). La consigne&nbsp;:</p>
+        <ol>
+          <li>Appliquer les <strong>règles + l'arbre décisionnel</strong>.</li>
+          <li><strong>Identifier les règles violées</strong> en citant les <strong>numéros des expériences</strong> concernées.</li>
+          <li><strong>Conclure</strong>&nbsp;: si une règle de rejet est violée → test <strong>out-of-control</strong> → <strong>réévaluer tous les résultats depuis le dernier run acceptable</strong>.</li>
+        </ol>
+      </div>
+      <div class="box tip">
+        <div class="box-title">Méthode pas-à-pas pour l'exercice</div>
+        <ol>
+          <li>Tracer mentalement les zones ±1s, ±2s, ±3s.</li>
+          <li>Parcourir les points de gauche à droite, en notant leur position relative (au-dessus/en-dessous, et à combien de s).</li>
+          <li>Pour chaque «&nbsp;point ou séquence suspect&nbsp;», tester chaque règle (1₃ₛ, 2₂ₛ, R₄ₛ, 4₁ₛ, 8x̄/10x̄).</li>
+          <li>Dès qu'une <strong>règle de rejet</strong> est violée → série rejetée + identifier les expériences impliquées.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="trending">
+      <h2>11.6 QC program & trending</h2>
+      <ul>
+        <li>Les <strong>tolérances</strong> du QC sont <strong>documentées</strong>&nbsp;; <strong>20 réplicats</strong> pour caractériser un nouveau lot.</li>
+        <li>Westgard s'applique avec <strong>2 ou 4 mesures de contrôle par run</strong>.</li>
+        <li>Le <strong>trending est obligatoire</strong>&nbsp;: surveiller les tendances dans le temps permet de détecter une dérive avant qu'elle ne devienne un échec.</li>
+      </ul>
+    </section>
+
+    <section id="recap">
+      <h2>11.7 À retenir</h2>
+      <ul>
+        <li><strong>Cycle de vie&nbsp;:</strong> ATP → screening/sélection → development → qualification → validation → life-cycle management. 4 déclencheurs de retour&nbsp;: spec / process-produit / procédure analytique / dérive.</li>
+        <li><strong>SST&nbsp;:</strong> réalisés <em>avec</em> les échantillons, confirment la validité au moment T&nbsp;; si non atteints en HPLC → analyse <strong>invalide</strong>, corriger et <strong>refaire</strong>.</li>
+        <li><strong>ICH Q2&nbsp;:</strong> spécificité, exactitude, précision (répétabilité / intermédiaire / reproductibilité), LOD, LOQ, linéarité, range, robustesse.</li>
+        <li><strong>Linéarité&nbsp;:</strong> R²=1 ne suffit pas&nbsp;; si <strong>intercept significatif</strong> → ne pas forcer par zéro. <strong>Exactitude&nbsp;:</strong> Cochran (variances) + ANOVA (différence entre niveaux)&nbsp;; recouvrement ~98 % = <strong>biais négatif ~−2 %</strong>.</li>
+        <li><strong>Westgard&nbsp;:</strong> 1₂ₛ (alerte) · 1₃ₛ · 2₂ₛ · R₄ₛ (within-run) · 4₁ₛ · 8/10x̄ (dérive)&nbsp;; carte de Levey-Jennings + arbre décisionnel&nbsp;; rejet → réévaluer depuis le dernier run acceptable.</li>
+        <li><strong>QC program&nbsp;:</strong> tolérances documentées, 20 réplicats nouveaux lots, 2-4 contrôles/run, <strong>trending obligatoire</strong>.</li>
+      </ul>
+    </section>
+
+    <div class="foot-nav">
+      <a href="10-qualification.html"><span class="dir">◀ Précédent</span><span class="ttl">Ch. 10 — Qualification des instruments</span></a>
+      <a class="next" href="index.html"><span class="dir">Fin du cours ▶</span><span class="ttl">Retour à l'accueil</span></a>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

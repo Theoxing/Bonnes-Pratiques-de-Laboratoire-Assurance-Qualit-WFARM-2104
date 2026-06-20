@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.10 — Qualification des instruments (calibration, modèle en V)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-chapter="10">
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<button class="menu-toggle" id="menuToggle">☰ Sommaire</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="home-link">← Accueil</a>
+      <div class="course-tag">WFARM2104 · Book 3</div>
+    </div>
+    <h2>Chapitre 10</h2>
+    <nav><ul class="toc">
+      <li><a href="#calibration">10.1 La calibration ⭐</a></li>
+      <li><a href="#emt" class="sub">La table EMT (examen 4.3)</a></li>
+      <li><a href="#tracabilite">10.2 Traçabilité métrologique</a></li>
+      <li><a href="#logbook">10.3 Logbook & identification ⭐</a></li>
+      <li><a href="#defectueux" class="sub">Équipement défectueux</a></li>
+      <li><a href="#vmodel">10.4 Le modèle en V (DQ/IQ/OQ/PQ) ⭐</a></li>
+      <li><a href="#quali-valid" class="sub">Qualification ≠ validation</a></li>
+      <li><a href="#uv">10.5 Exemple : spectro UV</a></li>
+      <li><a href="#recap">10.6 À retenir</a></li>
+    </ul></nav>
+    <div class="chapter-nav">
+      <a href="09-echantillonnage.html">← Chapitre 9</a>
+      <a href="11-validation.html">Chapitre 11 → Validation</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="chapter-header">
+      <div class="kicker">Book 3 · Éléments du système qualité</div>
+      <h1>Chapitre 10 — Qualification des instruments</h1>
+      <p class="lede">Comment garantir qu'un instrument mesure juste&nbsp;? Par la <strong>calibration</strong> (lutte contre le biais), la <strong>traçabilité métrologique</strong>, et la <strong>qualification</strong> en quatre étapes (modèle en V). Plusieurs questions d'examen sortent directement d'ici, dont l'exercice de calibration de balance.</p>
+      <div class="slides-ref">Diapositives 241 à 267</div>
+    </header>
+
+    <section id="calibration">
+      <h2>10.1 La calibration</h2>
+      <div class="box def">
+        <div class="box-title">Définition — Calibration</div>
+        <p>Comparaison des valeurs données par un appareil avec celles d'un <strong>standard de précision connue</strong>, dans le but de <strong>réduire le biais</strong> (erreur systématique).</p>
+      </div>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>«&nbsp;Calibrage <strong>non systématique</strong>&nbsp;»&nbsp;: si l'on fait des <strong>mesures relatives</strong>, le calibrage n'est pas nécessaire (≠ mesures <strong>absolues</strong>, qui l'exigent). Le besoin de calibration dépend du type de mesure réalisée.</p>
+      </div>
+
+      <h3 id="emt">⭐ La table EMT — décision de calibration</h3>
+      <div class="box def">
+        <div class="box-title">Définition — EMT (Erreur Maximale Tolérée)</div>
+        <p>L'<strong>EMT</strong> (Erreur Maximale Tolérée / maximal allowable error, <em>tolerance</em>) est la limite d'erreur acceptable pour l'instrument. On compare l'écart mesuré (value) à l'EMT.</p>
+      </div>
+      <div class="box exam">
+        <div class="box-title">Examen — la table de décision (Partie 4, Q3)</div>
+        <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Écart mesuré</th><th>Verdict</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>value &lt; 0,5 × EMT</td><td class="tag-ok">Pass</td><td>Pas de dérive — RAS</td></tr>
+            <tr><td>0,5 × EMT &lt; value &lt; EMT</td><td class="tag-mid">Pass</td><td>Légère dérive&nbsp;: <strong>ajuster</strong> pour éviter un futur échec</td></tr>
+            <tr><td>value &gt; EMT</td><td class="tag-no">ÉCHEC</td><td><strong>Ajuster + investiguer l'impact</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="box note" style="margin-top:12px">
+          <div class="box-title">Note du cours</div>
+          <p>La question à se poser en cas d'échec&nbsp;: «&nbsp;<strong>Que s'est-il passé entre la dernière calibration conforme &amp; la non-conformité&nbsp;?</strong>&nbsp;» — c'est-à-dire évaluer l'<strong>impact rétrospectif</strong> sur tous les résultats produits depuis.</p>
+        </div>
+      </div>
+
+      <div class="box exam">
+        <div class="box-title">Examen 2025 — Partie 4.3 corrigée</div>
+        <p><strong>Énoncé&nbsp;:</strong> balance, écart mesuré = <strong>0,5 mg</strong>, EMT = <strong>0,25 mg</strong>.</p>
+        <p><strong>Raisonnement&nbsp;:</strong> 0,5 &gt; 0,25, donc <strong>value &gt; EMT</strong> → <strong>ÉCHEC de calibration / NON-CONFORME</strong>.</p>
+        <p><strong>Avant de remettre la balance en service&nbsp;:</strong></p>
+        <ol>
+          <li><strong>Ajuster</strong> la balance.</li>
+          <li><strong>Investiguer l'impact rétrospectif</strong> depuis la dernière calibration conforme (les <strong>SST</strong> servent à évaluer cet impact — voir Ch.11).</li>
+          <li><strong>Vérifier la conformité</strong> avant retour en service.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="tracabilite">
+      <h2>10.2 Traçabilité métrologique</h2>
+      <p>Chaque mesure doit pouvoir être reliée, par une chaîne ininterrompue, à un étalon de référence&nbsp;:</p>
+      <div class="flow">
+        <div class="step"><b>Étalon international</b><span>référence ultime</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Étalons nationaux</b><span>métrologie nationale</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Standards de référence du labo</b><span>usage quotidien</span></div>
+      </div>
+    </section>
+
+    <section id="logbook">
+      <h2>10.3 Logbook & identification de l'équipement</h2>
+      <div class="box exam">
+        <div class="box-title">Examen — QCM «&nbsp;Un logbook…&nbsp;» (Partie 2, Q4)</div>
+        <p>Bonne réponse&nbsp;: <strong>«&nbsp;Un cahier dédicacé à UN équipement et qui retrace son histoire d'utilisation, de calibration et de maintenance&nbsp;»</strong> (technical equipment logbook).</p>
+        <p>Le logbook d'<strong>usage</strong> est aussi possible (qui / quoi / quand / comment) et peut être <strong>fusionné</strong> avec le logbook technique.</p>
+      </div>
+
+      <div class="box exam">
+        <div class="box-title">Examen — QCM identification de l'équipement (Partie 2, Q3)</div>
+        <p>Un équipement est identifié au minimum par <strong>un numéro d'identification unique</strong> (c'est la réponse «&nbsp;minimale&nbsp;» attendue).</p>
+      </div>
+      <p>Selon l'ISO 17025, les records d'équipement contiennent&nbsp;: identité + software/firmware, fabricant/type/n° de série, statut de vérification, localisation, dates et résultats de calibration, maintenance, dommages éventuels.</p>
+
+      <h3 id="defectueux">Équipement défectueux</h3>
+      <div class="box def">
+        <div class="box-title">Conduite à tenir</div>
+        <ol>
+          <li><strong>Isoler</strong> l'équipement.</li>
+          <li>L'<strong>étiqueter «&nbsp;out of service&nbsp;»</strong>.</li>
+          <li><strong>Évaluation rétrospective</strong> de l'impact depuis la dernière calibration conforme.</li>
+          <li><strong>Vérifier</strong> avant toute remise en service.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="vmodel">
+      <h2>10.4 ⭐ La qualification : le modèle en V (DQ/IQ/OQ/PQ)</h2>
+      <div class="box exam">
+        <div class="box-title">Examen — l'ordre des qualifications (Partie 2, Q6)</div>
+        <p>L'ordre correct est&nbsp;: <strong>DQ → IQ → OQ → PQ</strong>.</p>
+      </div>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Étape</th><th>Nom</th><th>Vérifie que…</th><th>Côté «&nbsp;spécification&nbsp;» (bras gauche du V)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>DQ</strong></td><td>Design Qualification</td><td>le design choisi est adapté (+ <strong>Risk Analysis</strong>)</td><td>—</td></tr>
+          <tr><td><strong>IQ</strong></td><td>Installation Qualification</td><td>l'équipement est <strong>installé conformément</strong> au design approuvé + recommandations fabricant</td><td>vérifie la <strong>Design Spec</strong></td></tr>
+          <tr><td><strong>OQ</strong></td><td>Operational Qualification</td><td>il <strong>fonctionne comme prévu</strong> sur ses plages opératoires</td><td>vérifie la <strong>Functional Spec</strong></td></tr>
+          <tr><td><strong>PQ</strong></td><td>Performance Qualification</td><td>il <strong>performe efficacement et de façon reproductible</strong> selon la méthode / la spec du produit</td><td>vérifie l'<strong>User Requirement Spec</strong> → alimente le <strong>Change Control</strong></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box tip">
+        <div class="box-title">Le modèle en V — comment le lire</div>
+        <p>Le «&nbsp;V&nbsp;» descend par les <strong>spécifications</strong> (URS → Functional → Design) sur le bras gauche, et remonte par les <strong>qualifications</strong> (IQ → OQ → PQ) sur le bras droit, chaque qualification vérifiant la spécification qui lui fait face. DQ + Risk Analysis se trouvent en haut du bras gauche.</p>
+      </div>
+      <div class="box trap">
+        <div class="box-title">Point d'examen subtil — PQ & SST</div>
+        <p>«&nbsp;Usually <strong>SST serves as PQ for analytical equipment</strong>&nbsp;»&nbsp;: pour un équipement analytique, les System Suitability Tests font souvent office de PQ. <strong>MAIS pour les systèmes informatiques (computerized systems), la PQ ne peut PAS être contournée par les SST.</strong></p>
+      </div>
+
+      <h3 id="quali-valid">Qualification ≠ validation</h3>
+      <div class="box def">
+        <div class="box-title">Distinction à connaître</div>
+        <p>La <strong>qualification</strong> porte sur l'<strong>équipement</strong>&nbsp;; la <strong>validation</strong> porte sur la <strong>méthode / le procédé</strong>. La <strong>validation incorpore la qualification</strong>&nbsp;: la qualification est un <strong>prérequis</strong> de la validation. L'ensemble est cadré par un <strong>VMP (Validation Master Plan)</strong>.</p>
+      </div>
+    </section>
+
+    <section id="uv">
+      <h2>10.5 Exemple — qualification d'un spectrophotomètre UV</h2>
+      <p>Référence&nbsp;: <strong>USP &lt;857&gt;</strong>.</p>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Contrôle</th><th>Étalons utilisés</th><th>Tolérance</th></tr></thead>
+        <tbody>
+          <tr><td>Exactitude des <strong>longueurs d'onde</strong></td><td>Hg, lampe deutérium, oxyde d'holmium</td><td><strong>±1 nm (UV)</strong> / ±2 nm (visible)</td></tr>
+          <tr><td>Exactitude de l'<strong>absorbance</strong></td><td>K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> (dichromate de potassium)</td><td><strong>±0,010 A</strong></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>La <strong>lampe deutérium</strong> est la source typique en UV.</p>
+      </div>
+    </section>
+
+    <section id="recap">
+      <h2>10.6 À retenir</h2>
+      <ul>
+        <li><strong>Calibration&nbsp;:</strong> comparer à un standard connu pour réduire le biais&nbsp;; pas nécessaire pour des mesures purement relatives.</li>
+        <li><strong>Table EMT&nbsp;:</strong> &lt;0,5 EMT → OK&nbsp;; entre 0,5 EMT et EMT → ajuster (légère dérive)&nbsp;; &gt;EMT → <strong>échec</strong> + ajuster + investiguer l'impact rétrospectif.</li>
+        <li><strong>Traçabilité métrologique&nbsp;:</strong> international → national → labo.</li>
+        <li><strong>Logbook&nbsp;:</strong> cahier dédié à <em>un</em> équipement (usage, calibration, maintenance)&nbsp;; équipement = <strong>n° d'identification unique</strong> minimum.</li>
+        <li><strong>Modèle en V&nbsp;:</strong> <strong>DQ → IQ → OQ → PQ</strong> (vérifient resp. Design / Functional / URS)&nbsp;; SST = PQ pour analytique (mais pas pour systèmes informatiques).</li>
+        <li><strong>Qualification ≠ validation&nbsp;:</strong> la validation incorpore la qualification (prérequis)&nbsp;; cadrage par VMP.</li>
+      </ul>
+    </section>
+
+    <div class="foot-nav">
+      <a href="09-echantillonnage.html"><span class="dir">◀ Précédent</span><span class="ttl">Ch. 9 — L'échantillonnage</span></a>
+      <a class="next" href="11-validation.html"><span class="dir">Suivant ▶</span><span class="ttl">Ch. 11 — Validation & Westgard</span></a>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

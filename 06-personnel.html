@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.6 — Le personnel (formation, compétence, EQA)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-chapter="06">
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<button class="menu-toggle" id="menuToggle">☰ Sommaire</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="home-link">← Accueil</a>
+      <div class="course-tag">WFARM2104 · Book 3</div>
+    </div>
+    <h2>Chapitre 6</h2>
+    <nav><ul class="toc">
+      <li><a href="#principes">6.1 Principes généraux</a></li>
+      <li><a href="#formation">6.2 La formation</a></li>
+      <li><a href="#training-file" class="sub">Le training file</a></li>
+      <li><a href="#competence">6.3 Compétence & assessment</a></li>
+      <li><a href="#eqa">6.4 EQA / Proficiency Testing</a></li>
+      <li><a href="#keypersonnel">6.5 Le key personnel</a></li>
+      <li><a href="#hygiene">6.6 Hygiène & conduite</a></li>
+      <li><a href="#recap">6.7 À retenir</a></li>
+    </ul></nav>
+    <div class="chapter-nav">
+      <a href="05-documentation.html">← Chapitre 5</a>
+      <a href="07-locaux.html">Chapitre 7 → Les locaux</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="chapter-header">
+      <div class="kicker">Book 3 · Éléments du système qualité</div>
+      <h1>Chapitre 6 — Le personnel</h1>
+      <p class="lede">La qualité ne tient pas qu'aux machines&nbsp;: elle repose d'abord sur des personnes <strong>qualifiées, formées et compétentes</strong>. Ce chapitre couvre l'organisation des responsabilités, la formation, l'évaluation de la compétence, les comparaisons inter-laboratoires (EQA) et les règles d'hygiène.</p>
+      <div class="slides-ref">Diapositives 182 à 205</div>
+    </header>
+
+    <section id="principes">
+      <h2>6.1 Principes généraux</h2>
+      <p>Le laboratoire doit disposer d'un personnel <strong>en nombre suffisant et qualifié</strong>, avec des <strong>responsabilités clairement définies</strong> (job descriptions <strong>écrites</strong>) et <strong>conscient des GMP</strong>.</p>
+      <ul>
+        <li>Prévoir des <strong>back-ups</strong> (personne ne doit être irremplaçable) et une <strong>formation continue</strong>.</li>
+        <li><strong>Organigramme clair</strong>&nbsp;: pas de «&nbsp;trous&nbsp;» (gaps) ni de chevauchements (overlaps) de responsabilités.</li>
+      </ul>
+      <div class="box def">
+        <div class="box-title">Définition — Job description</div>
+        <p>Description de poste écrite qui fixe les <strong>responsabilités</strong> et les <strong>autorisations</strong> de chaque rôle. Elle fait partie du dossier de formation (training file).</p>
+      </div>
+    </section>
+
+    <section id="formation">
+      <h2>6.2 La formation</h2>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Exigence</th><th>Détail</th></tr></thead>
+        <tbody>
+          <tr><td>Programme</td><td><strong>Écrit et approuvé</strong></td></tr>
+          <tr><td>Types</td><td>Formation d'<strong>induction</strong> (à l'arrivée) + <strong>continue</strong></td></tr>
+          <tr><td>Traçabilité</td><td><strong>Records</strong> de formation conservés</td></tr>
+          <tr><td>Efficacité</td><td><strong>Vérifiée</strong> (qualifying / certification)</td></tr>
+          <tr><td>Timing</td><td><strong>Avant toute nouvelle tâche</strong></td></tr>
+          <tr><td>Spécificité</td><td>Adaptée aux zones (contamination, clean areas)</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>La <strong>compétence doit être redémontrée périodiquement</strong> (la formation initiale ne suffit pas une fois pour toutes). Il faut aussi <strong>discuter le «&nbsp;pourquoi&nbsp;»</strong> des procédures — un point «&nbsp;souvent négligé&nbsp;» mais essentiel pour l'adhésion et la qualité d'exécution.</p>
+      </div>
+
+      <h3 id="training-file">Le training file</h3>
+      <p>Le dossier de formation rassemble&nbsp;: <span class="pill">qualifications</span> <span class="pill">CV</span> <span class="pill">formations spécifiques</span> <span class="pill">job description</span>.</p>
+      <div class="box def">
+        <div class="box-title">ISO 17025 §6.2 — exigences sur le personnel</div>
+        <p>Le personnel doit agir avec <strong>impartialité</strong> et <strong>compétence</strong>&nbsp;; le labo doit <strong>documenter les exigences de compétence</strong> pour chaque fonction.</p>
+      </div>
+    </section>
+
+    <section id="competence">
+      <h2>6.3 Évaluation de la compétence (competency assessment)</h2>
+      <div class="box def">
+        <div class="box-title">Définition — Competency assessment</div>
+        <p>Évaluation qui <strong>compare la performance d'une personne à un standard documenté</strong>. Fréquence&nbsp;: <strong>tous les 6 mois durant la 1<sup>re</sup> année</strong>, puis <strong>annuellement</strong>.</p>
+      </div>
+    </section>
+
+    <section id="eqa">
+      <h2>6.4 EQA / Proficiency Testing (PT)</h2>
+      <div class="box def">
+        <div class="box-title">Définition — EQA (External Quality Assessment)</div>
+        <p>Évaluation externe de la qualité reposant sur une <strong>comparaison inter-laboratoires</strong>&nbsp;: plusieurs labos analysent un même échantillon standardisé, et l'on compare les résultats. C'est un contrôle de la justesse «&nbsp;vue de l'extérieur&nbsp;».</p>
+      </div>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p><strong>«&nbsp;PT&nbsp;» (Proficiency Testing)</strong> est le terme employé en <strong>Amérique du Nord</strong> (cadre CLIA). Les tests utilisés sont <strong>standardisés</strong>. EQA et PT désignent la même logique de comparaison inter-labos.</p>
+      </div>
+    </section>
+
+    <section id="keypersonnel">
+      <h2>6.5 Le key personnel</h2>
+      <p>Certaines fonctions clés sont imposées par les GMP, avec une exigence d'<strong>indépendance</strong> entre elles.</p>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Fonction</th><th>Rôle / particularité</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Qualified Person (QP)</strong></td><td>Libère les lots (annexe 16 des GMP)</td></tr>
+          <tr><td><strong>Head of Production</strong></td><td>Responsable de la production</td></tr>
+          <tr><td><strong>Head of QC</strong></td><td>Responsable du contrôle qualité — <strong>indépendant</strong> du Head of Production</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box trap">
+        <div class="box-title">Point d'attention</div>
+        <p>Head of Production et Head of QC doivent être <strong>indépendants l'un de l'autre</strong>&nbsp;: celui qui produit ne peut pas être celui qui contrôle/libère (séparation des responsabilités → limitation du biais).</p>
+      </div>
+      <h4>Responsabilités du Head of QC</h4>
+      <ul>
+        <li><strong>Approuver / rejeter</strong> les matières premières et produits finis.</li>
+        <li><strong>Approuver les spécifications</strong> et les méthodes analytiques.</li>
+        <li>Veiller à la <strong>qualification &amp; maintenance</strong> des équipements et aux <strong>validations</strong>.</li>
+        <li>Garantir la <strong>formation</strong> du personnel de QC.</li>
+      </ul>
+    </section>
+
+    <section id="hygiene">
+      <h2>6.6 Hygiène & conduite</h2>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Interdit / proscrit</th><th>Requis</th></tr></thead>
+        <tbody>
+          <tr><td>Bijoux, montres, faux ongles</td><td>Vêtements protecteurs adaptés</td></tr>
+          <tr><td>Fumer, manger, boire dans les zones</td><td>Examens médicaux du personnel</td></tr>
+          <tr><td>Plantes, médicaments personnels</td><td>Respect des règles d'accès aux zones</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Ces règles limitent les risques de <strong>contamination</strong> (croisée, microbienne, particulaire) et garantissent la sécurité comme l'intégrité des analyses.</p>
+    </section>
+
+    <section id="recap">
+      <h2>6.7 À retenir</h2>
+      <ul>
+        <li>Personnel <strong>suffisant, qualifié</strong>, responsabilités écrites, organigramme <strong>sans gaps ni overlaps</strong>, back-ups.</li>
+        <li><strong>Formation&nbsp;:</strong> programme écrit/approuvé, induction + continue, records, efficacité vérifiée, <strong>avant toute nouvelle tâche</strong>&nbsp;; compétence <strong>redémontrée périodiquement</strong>&nbsp;; discuter le «&nbsp;pourquoi&nbsp;».</li>
+        <li><strong>Competency assessment&nbsp;:</strong> vs standard documenté, tous les 6 mois la 1<sup>re</sup> année puis annuel.</li>
+        <li><strong>EQA / PT&nbsp;:</strong> comparaison inter-labos&nbsp;; «&nbsp;PT&nbsp;» = terme nord-américain (CLIA).</li>
+        <li><strong>Key personnel&nbsp;:</strong> QP, Head of Production, Head of QC — <strong>Production et QC indépendants</strong>.</li>
+        <li><strong>Hygiène&nbsp;:</strong> pas de bijoux/montres/faux ongles, pas de fumer/manger/boire&nbsp;; vêtements protecteurs, examens médicaux.</li>
+      </ul>
+    </section>
+
+    <div class="foot-nav">
+      <a href="05-documentation.html"><span class="dir">◀ Précédent</span><span class="ttl">Ch. 5 — Documentation</span></a>
+      <a class="next" href="07-locaux.html"><span class="dir">Suivant ▶</span><span class="ttl">Ch. 7 — Les locaux</span></a>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

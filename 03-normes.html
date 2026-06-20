@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.3 — Les normes applicables (GxP, ISO, GLP, GCLP, GMP)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-chapter="03">
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<button class="menu-toggle" id="menuToggle">☰ Sommaire</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="home-link">← Accueil</a>
+      <div class="course-tag">WFARM2104 · Book 2</div>
+    </div>
+    <h2>Chapitre 3</h2>
+    <nav><ul class="toc">
+      <li><a href="#gxp">3.1 Les GxP & les phases de dév.</a></li>
+      <li><a href="#gsp">3.2 Good Scientific Practices</a></li>
+      <li><a href="#iso17025">3.3 ISO 17025</a></li>
+      <li><a href="#glp">3.4 GLP (Bonnes Pratiques de Labo)</a></li>
+      <li><a href="#mad" class="sub">MAD & acteurs (SD/PI/QA)</a></li>
+      <li><a href="#gclp">3.5 GCLP</a></li>
+      <li><a href="#gmp">3.6 GMP (Bonnes Prat. de Fabrication)</a></li>
+      <li><a href="#eudralex" class="sub">Eudralex Vol.4</a></li>
+      <li><a href="#pharmacopees">3.7 Pharmacopées</a></li>
+      <li><a href="#certif">3.8 Certifiante vs obligatoire ⭐</a></li>
+      <li><a href="#recap">3.9 À retenir</a></li>
+    </ul></nav>
+    <div class="chapter-nav">
+      <a href="02-incidents-capa.html">← Chapitre 2</a>
+      <a href="04-integrite-donnees.html">Chapitre 4 → Intégrité des données</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="chapter-header">
+      <div class="kicker">Book 2 · Les normes applicables</div>
+      <h1>Chapitre 3 — Les normes & référentiels applicables</h1>
+      <p class="lede">Quelles règles s'appliquent à un laboratoire&nbsp;? Tout dépend de <strong>la phase de développement du médicament</strong>. Ce chapitre présente la famille des «&nbsp;GxP&nbsp;» (Good <em>x</em> Practices) et les normes ISO, puis distingue ce qui est <strong>certifiant</strong>, <strong>obligatoire</strong>, ou <strong>ni l'un ni l'autre</strong>. <strong>C'est l'un des chapitres les plus rentables à l'examen.</strong></p>
+      <div class="slides-ref">Diapositives 86 à 141</div>
+    </header>
+
+    <section id="gxp">
+      <h2>3.1 Les GxP et les phases de développement</h2>
+      <p>«&nbsp;GxP&nbsp;» est un terme générique&nbsp;: le <em>x</em> se remplace par L (Laboratory), M (Manufacturing), C (Clinical)… Chaque <strong>phase de la vie d'un médicament</strong> mobilise une norme différente.</p>
+
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Phase de développement</th><th>Norme / pratique applicable</th><th>Objet</th></tr></thead>
+        <tbody>
+          <tr><td>Recherche fondamentale / propriété intellectuelle</td><td><strong>Good Scientific Practices</strong> (GSP)</td><td>Fiabilité scientifique, base du brevet</td></tr>
+          <tr><td>Développement <strong>préclinique</strong> (sécurité, tox. animale)</td><td><strong>GLP</strong></td><td>Études de sécurité non-cliniques</td></tr>
+          <tr><td>Développement <strong>clinique</strong> (essais sur l'humain)</td><td><strong>GCLP</strong>, GCP, GPvP (pharmacovigilance)</td><td>Analyses d'échantillons cliniques</td></tr>
+          <tr><td><strong>Fabrication</strong> & contrôle du médicament</td><td><strong>GMP</strong></td><td>Production de masse conforme</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>«&nbsp;<strong>Base essentielle à la mise en brevet</strong>&nbsp;»&nbsp;: les bonnes pratiques scientifiques en amont conditionnent la solidité du dossier de propriété intellectuelle. Si les données de départ ne sont pas fiables, tout l'édifice (brevet, dossier d'enregistrement) est fragile.</p>
+      </div>
+    </section>
+
+    <section id="gsp">
+      <h2>3.2 Good Scientific Practices (GSP)</h2>
+      <p>Les bonnes pratiques scientifiques encadrent la recherche en amont. Particularité importante&nbsp;:</p>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>«&nbsp;<strong>Pas de cadre précis ou de référentiel</strong>&nbsp;»&nbsp;: contrairement aux GLP ou GMP, les GSP ne reposent pas sur un texte réglementaire unique et opposable. C'est davantage du <strong>«&nbsp;G.P.S = Good Practical Sense&nbsp;»</strong> (bon sens scientifique)&nbsp;: traçabilité, honnêteté, reproductibilité.</p>
+      </div>
+      <p>Pour les laboratoires d'essai cherchant un véritable référentiel, le point d'entrée est <strong>l'ISO 17025</strong>.</p>
+    </section>
+
+    <section id="iso17025">
+      <h2>3.3 ISO 17025 — le référentiel de base des labos d'essai</h2>
+      <p>L'ISO/IEC 17025 est <strong>le référentiel de base pour les laboratoires d'essai et d'étalonnage</strong>. Il intègre les fondamentaux de la famille <strong>ISO 9000</strong> (management de la qualité) et y ajoute les exigences techniques propres au laboratoire.</p>
+
+      <div class="box note">
+        <div class="box-title">Note du cours — les 3 avantages de l'ISO 17025</div>
+        <p>«&nbsp;3 avantages ISO 17025&nbsp;»&nbsp;:</p>
+        <ul>
+          <li><strong>Gestion du personnel</strong> (compétences démontrées, impartialité)&nbsp;;</li>
+          <li><strong>Calibration de l'équipement</strong> (traçabilité métrologique)&nbsp;;</li>
+          <li><strong>Fiabilité du résultat</strong> → in fine <strong>satisfaction du client</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="box def">
+        <div class="box-title">Définition — Certification vs accréditation</div>
+        <p>L'ISO 17025 est une norme <strong>certifiante / accréditable</strong>&nbsp;: un organisme tiers (en Belgique, BELAC) atteste que le labo respecte la norme. Elle n'est <strong>pas légalement obligatoire</strong> en soi — un labo choisit de s'y conformer (souvent exigé par ses clients ou son marché).</p>
+      </div>
+    </section>
+
+    <section id="glp">
+      <h2>3.4 GLP — Good Laboratory Practices</h2>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>GLP «&nbsp;<strong>ET obligatoire</strong>&nbsp;»&nbsp;: à retenir absolument, les GLP sont une <strong>exigence réglementaire</strong>, donc <strong>obligatoires</strong> (≠ ISO 17025 qui est certifiante).</p>
+      </div>
+
+      <h3>Origine — nées d'une fraude</h3>
+      <p>Les GLP ont été créées par la <strong>FDA</strong> à la suite de fraudes retentissantes dans les études de toxicologie.</p>
+      <div class="box ex">
+        <div class="box-title">Exemple — l'affaire Industrial Bio-Test (IBT, 1976)</div>
+        <p>Un des plus gros laboratoires de tests précliniques au monde&nbsp;: <strong>71&nbsp;% des études ont été jugées invalides</strong>. Des animaux morts et décomposés étaient notés «&nbsp;<strong>TBD/TDA = too badly decomposed</strong>&nbsp;» puis remplacés sans rigueur. Le scandale a déclenché la réglementation GLP.</p>
+      </div>
+
+      <h3>Chronologie réglementaire</h3>
+      <div class="flow">
+        <div class="step"><div class="n">1978</div><b>USA</b><span>21 CFR 58 (FDA)</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">1981</div><b>OCDE</b><span>Principes GLP (révisés 1997)</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">1987-88</div><b>Europe</b><span>Directives EU</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">2002</div><b>Belgique</b><span>Arrêté Royal</span></div>
+      </div>
+
+      <h3>Champ d'application</h3>
+      <p>Les GLP concernent le <strong>testing non-clinique de sécurité</strong> (typiquement la <strong>toxicologie animale</strong> en phase préclinique). Elles ne s'appliquent pas à la production (GMP) ni aux essais cliniques (GCP).</p>
+
+      <h3 id="mad">MAD & les acteurs de l'étude</h3>
+      <div class="box def">
+        <div class="box-title">Définition — MAD (Mutual Acceptance of Data)</div>
+        <p>«&nbsp;<strong>Tested once, accepted everywhere</strong>&nbsp;»&nbsp;: une étude réalisée selon les GLP dans un pays membre OCDE est <strong>acceptée par tous les autres</strong>, ce qui évite de refaire les essais (et de sacrifier inutilement des animaux). Repose sur 3 critères&nbsp;: étude réalisée selon les principes GLP de l'OCDE, dans un pays membre, sous contrôle d'une autorité de surveillance.</p>
+      </div>
+      <p>En Belgique, l'autorité de surveillance GLP est <strong>Sciensano</strong>.</p>
+
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Acteur</th><th>Rôle</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Study Director (SD)</strong></td><td>Responsable global de l'étude, point de contrôle unique</td></tr>
+          <tr><td><strong>Principal Investigator (PI)</strong></td><td>Responsable d'une phase déléguée de l'étude (multi-sites)</td></tr>
+          <tr><td><strong>QA (Assurance Qualité)</strong></td><td><strong>Indépendante de l'étude</strong> — vérifie la conformité aux GLP</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>«&nbsp;Le <strong>pharmacien responsable garantit que l'étude a été menée dans de bonnes conditions</strong>&nbsp;». L'indépendance de la QA vis-à-vis de l'étude est essentielle pour éviter tout conflit d'intérêt.</p>
+      </div>
+    </section>
+
+    <section id="gclp">
+      <h2>3.5 GCLP — Good Clinical Laboratory Practices</h2>
+      <p>Les GCLP forment un <strong>pont entre les GCP</strong> (bonnes pratiques cliniques, qui encadrent l'essai sur l'humain) <strong>et les GLP</strong> (rigueur laboratoire). Elles s'appliquent à l'<strong>analyse des échantillons issus d'essais cliniques</strong>.</p>
+
+      <div class="box exam">
+        <div class="box-title">Examen — point clé sur les GCLP</div>
+        <p>«&nbsp;<strong>La norme n'est ni certifiante, ni obligatoire</strong>&nbsp;». Les GCLP sont des <strong>guidelines volontaires</strong>&nbsp;: pas de certification associée, pas d'obligation légale. À ne PAS confondre avec les GLP (obligatoires) ni avec l'ISO 17025 (certifiante).</p>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>«&nbsp;Les <strong>mêmes fondamentaux</strong> sont retrouvés&nbsp;» d'une norme à l'autre (traçabilité, documentation, qualification du personnel, intégrité des données). En Belgique, les <strong>laboratoires médicaux</strong> relèvent de l'<strong>ISO 15189</strong>. La <strong>confidentialité</strong> des données contribue à <strong>limiter le risque de biais</strong>.</p>
+      </div>
+
+      <h3>GLP vs GCLP — comparatif</h3>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Critère</th><th>GLP</th><th>GCLP</th></tr></thead>
+        <tbody>
+          <tr><td>Champ</td><td>Non-clinique (sécurité, tox.)</td><td>Analyse d'échantillons cliniques</td></tr>
+          <tr><td>Accréditation / certification</td><td class="tag-no">Non</td><td class="tag-no">Non</td></tr>
+          <tr><td>Obligatoire (réglementaire)</td><td class="tag-ok">Oui</td><td class="tag-no">Non</td></tr>
+          <tr><td>Programme de QC formalisé</td><td class="tag-no">Non</td><td class="tag-ok">Oui</td></tr>
+          <tr><td>Caractère</td><td>Exigence légale</td><td>Guideline volontaire</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="gmp">
+      <h2>3.6 GMP — Good Manufacturing Practices</h2>
+      <p>Les GMP encadrent la <strong>fabrication et le contrôle des médicaments</strong>. Particularité historique&nbsp;: elles sont nées <strong>en réaction à des tragédies</strong> (logique <strong>réactive</strong>, pas proactive — chaque drame a engendré une loi).</p>
+
+      <h3>Origine — une histoire de drames sanitaires</h3>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Année</th><th>Événement</th><th>Conséquence réglementaire</th></tr></thead>
+        <tbody>
+          <tr><td>1901</td><td><strong>«&nbsp;Jim le cheval&nbsp;»</strong> — antitoxine contaminée par le tétanos</td><td>Biologics Control Act (1902)</td></tr>
+          <tr><td>1937</td><td><strong>Sulfanilamide</strong> — solvant toxique (diéthylène glycol), <strong>107 morts</strong></td><td>FD&amp;C Act (1938)</td></tr>
+          <tr><td>1941</td><td><strong>Sulfathiazole</strong> — contamination croisée</td><td>«&nbsp;<strong>Naissance des GMP</strong>&nbsp;»</td></tr>
+          <tr><td>1953-62</td><td><strong>Thalidomide</strong> — phocomélie (malformations)</td><td>Renforcement majeur des contrôles</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>«&nbsp;<strong>Notion d'obligation légale</strong>&nbsp;»&nbsp;: en Belgique, AR du <strong>14/12/2006</strong>. <strong>Les GMP sont OBLIGATOIRES.</strong></p>
+      </div>
+
+      <div class="box exam">
+        <div class="box-title">Examen — QCM «&nbsp;Les GMP sont…&nbsp;» (Partie 2, Q1)</div>
+        <p>Bonne réponse&nbsp;: <strong>«&nbsp;Un référentiel exigé pour la fabrication et le contrôle des médicaments&nbsp;»</strong>.</p>
+        <p>Les distracteurs à écarter&nbsp;: «&nbsp;des règles qui facilitent la préparation&nbsp;» (trop vague), «&nbsp;pour avoir un label de qualité&nbsp;» (faux — ce n'est pas un label), «&nbsp;une norme pour tester la conformité&nbsp;» (réducteur&nbsp;: les GMP couvrent <em>fabrication ET contrôle</em>).</p>
+      </div>
+
+      <h3 id="eudralex">Eudralex Volume 4 — les 9 chapitres</h3>
+      <p>En Europe, les GMP sont détaillées dans <strong>l'Eudralex Vol. 4</strong>. (Aux USA&nbsp;: 21 CFR 211.)</p>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Chapitre</th><th>#</th><th>Chapitre</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Pharmaceutical Quality System (PQS)</td><td>6</td><td>Quality Control (QC)</td></tr>
+          <tr><td>2</td><td>Personnel</td><td>7</td><td>Outsourced activities</td></tr>
+          <tr><td>3</td><td>Premises &amp; Equipment</td><td>8</td><td>Complaints &amp; Recall</td></tr>
+          <tr><td>4</td><td>Documentation</td><td>9</td><td>Self-Inspection</td></tr>
+          <tr><td>5</td><td>Production</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Autres membres de la famille GxP&nbsp;: <span class="pill alt">GPvP / GVP</span> (pharmacovigilance) <span class="pill alt">GDP</span> (distribution) <span class="pill alt">GEP</span> (engineering) <span class="pill alt">GAMP</span> (systèmes informatisés).</p>
+    </section>
+
+    <section id="pharmacopees">
+      <h2>3.7 Les pharmacopées</h2>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>Les pharmacopées sont «&nbsp;<strong>également obligatoires</strong>&nbsp;».</p>
+      </div>
+      <p>Une pharmacopée est un recueil officiel de <strong>monographies</strong>. Celles de la <strong>Pharmacopée Européenne (Ph.&nbsp;Eur.)</strong> sont applicables à <strong>toutes les substances</strong> qu'elle décrit. La conformité s'apprécie vis-à-vis des pharmacopées des <strong>pays où le produit est exporté/commercialisé</strong>.</p>
+      <p>L'<strong>ICH Q4</strong> vise l'harmonisation des pharmacopées (EP – USP – JP)&nbsp;; en pratique cette harmonisation reste <strong>peu réalisée</strong>.</p>
+    </section>
+
+    <section id="certif">
+      <h2>3.8 ⭐ Certifiante vs obligatoire — la question d'examen</h2>
+      <div class="box exam">
+        <div class="box-title">Examen — QCM /5 (Partie 2, Q5) — RÉPONSE EXACTE</div>
+        <p>«&nbsp;Parmi les différentes réglementations/normes étudiées, lesquelles sont certifiantes / obligatoires&nbsp;?&nbsp;»</p>
+        <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Norme</th><th>Certifiante&nbsp;?</th><th>Obligatoire&nbsp;?</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ISO 17025</strong></td><td class="tag-ok">✔ Certifiante</td><td class="tag-no">✗ non</td></tr>
+            <tr><td><strong>GLP</strong></td><td class="tag-no">✗ non</td><td class="tag-ok">✔ Obligatoire</td></tr>
+            <tr><td><strong>GCLP</strong></td><td class="tag-no">✗ ni l'un…</td><td class="tag-no">…ni l'autre</td></tr>
+            <tr><td><strong>GMP</strong></td><td class="tag-no">✗ non</td><td class="tag-ok">✔ Obligatoire</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p><strong>À mémoriser&nbsp;:</strong> ISO 17025 = <span class="tag-ok">certifiante</span>&nbsp;; GLP &amp; GMP = <span class="tag-ok">obligatoires</span>&nbsp;; GCLP = <span class="tag-no">ni certifiante ni obligatoire</span>.</p>
+      </div>
+
+      <div class="box trap">
+        <div class="box-title">Piège classique</div>
+        <p>Ne pas confondre <strong>certifiante</strong> (un tiers atteste la conformité, démarche volontaire) et <strong>obligatoire</strong> (imposée par la loi). Une norme peut être l'une, l'autre, les deux… ou aucune (cas GCLP).</p>
+      </div>
+    </section>
+
+    <section id="recap">
+      <h2>3.9 À retenir</h2>
+      <ul>
+        <li><strong>GxP par phase&nbsp;:</strong> recherche → GSP&nbsp;; préclinique → GLP&nbsp;; clinique → GCLP/GCP&nbsp;; fabrication → GMP.</li>
+        <li><strong>ISO 17025&nbsp;:</strong> référentiel de base des labos d'essai, intègre l'ISO 9000, <em>certifiante</em>. 3 avantages&nbsp;: personnel / calibration / fiabilité (= satisfaction client).</li>
+        <li><strong>GLP&nbsp;:</strong> nées d'une fraude (IBT 1976), <em>obligatoires</em>, sécurité non-clinique, MAD «&nbsp;tested once, accepted everywhere&nbsp;», QA indépendante, Sciensano en Belgique.</li>
+        <li><strong>GCLP&nbsp;:</strong> pont GCP↔GLP, <em>ni certifiante ni obligatoire</em>, guidelines volontaires.</li>
+        <li><strong>GMP&nbsp;:</strong> nées de tragédies (réactif), <em>obligatoires</em>, Eudralex Vol.4 (9 chapitres) / 21 CFR 211.</li>
+        <li><strong>Pharmacopées&nbsp;:</strong> obligatoires, monographies Ph.Eur, harmonisation ICH Q4 peu aboutie.</li>
+      </ul>
+    </section>
+
+    <div class="foot-nav">
+      <a href="02-incidents-capa.html"><span class="dir">◀ Précédent</span><span class="ttl">Ch. 2 — Incidents, OOS, CAPA</span></a>
+      <a class="next" href="04-integrite-donnees.html"><span class="dir">Suivant ▶</span><span class="ttl">Ch. 4 — Intégrité des données (ALCOA)</span></a>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

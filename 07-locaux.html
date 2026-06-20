@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.7 — Les locaux (facilities)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-chapter="07">
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<button class="menu-toggle" id="menuToggle">☰ Sommaire</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="home-link">← Accueil</a>
+      <div class="course-tag">WFARM2104 · Book 3</div>
+    </div>
+    <h2>Chapitre 7</h2>
+    <nav><ul class="toc">
+      <li><a href="#principes">7.1 Principes & cas concrets</a></li>
+      <li><a href="#iso17025">7.2 Exigences ISO 17025</a></li>
+      <li><a href="#organisation" class="sub">Séparation & 5S</a></li>
+      <li><a href="#archives">7.3 Les archives</a></li>
+      <li><a href="#environnement">7.4 Monitoring environnemental</a></li>
+      <li><a href="#recap">7.5 À retenir</a></li>
+    </ul></nav>
+    <div class="chapter-nav">
+      <a href="06-personnel.html">← Chapitre 6</a>
+      <a href="08-materiel.html">Chapitre 8 → Matériel & réactifs</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="chapter-header">
+      <div class="kicker">Book 3 · Éléments du système qualité</div>
+      <h1>Chapitre 7 — Les locaux (facilities)</h1>
+      <p class="lede">Des locaux inadaptés peuvent ruiner une analyse irréprochable&nbsp;: une archive inondée, une salle de stabilité surchauffée, et les données partent. Ce chapitre couvre les exigences sur les installations, la prévention de la contamination, et la protection des archives.</p>
+      <div class="slides-ref">Diapositives 207 à 217</div>
+    </header>
+
+    <section id="principes">
+      <h2>7.1 Principes & cas concrets</h2>
+      <div class="box ex">
+        <div class="box-title">Cas d'introduction</div>
+        <ul>
+          <li><strong>Salle d'archives inondée</strong>&nbsp;: boîtes stockées <strong>à même le sol</strong> → documents détruits lors d'un dégât des eaux. Leçon&nbsp;: surélever, protéger.</li>
+          <li><strong>Salle de stabilité à 30&nbsp;°C sans climatisation</strong>&nbsp;: les conditions de conservation ne sont pas maîtrisées → résultats de stabilité invalides.</li>
+        </ul>
+      </div>
+      <p>Le message&nbsp;: les locaux et leurs <strong>conditions environnementales</strong> doivent être adaptés à l'activité et <strong>ne pas affecter la validité</strong> des résultats.</p>
+    </section>
+
+    <section id="iso17025">
+      <h2>7.2 Exigences ISO 17025</h2>
+      <p>Les installations et conditions environnementales doivent être adaptées et ne pas compromettre la validité des résultats. Facteurs à maîtriser&nbsp;:</p>
+      <p><span class="pill alt">contamination microbienne</span> <span class="pill alt">poussière</span> <span class="pill alt">interférences électromagnétiques</span> <span class="pill alt">radiation</span> <span class="pill alt">humidité</span> <span class="pill alt">électricité</span> <span class="pill alt">température</span> <span class="pill alt">son</span> <span class="pill alt">vibration</span></p>
+      <div class="box def">
+        <div class="box-title">Les 4 verbes clés</div>
+        <p>Pour chaque facteur environnemental, il faut&nbsp;: <strong>Documenter</strong> · <strong>Monitorer</strong> · <strong>Contrôler</strong> · <strong>Enregistrer</strong>. (On ne se contente pas de surveiller&nbsp;: on prouve qu'on l'a fait.)</p>
+      </div>
+
+      <h3 id="organisation">Séparation des activités & 5S</h3>
+      <p>Il faut <strong>séparer les activités</strong> pour <strong>prévenir la contamination</strong> (croisée notamment). Les <strong>animaleries</strong> sont séparées du reste. Les zones d'<strong>amplification moléculaire</strong> (PCR) imposent un <strong>flux unidirectionnel</strong> entre zones séparées (pour éviter la contamination par amplicons).</p>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>L'organisation de l'espace peut s'appuyer sur la méthode <strong>5S</strong> (associée à l'<strong>amélioration continue</strong> et à la gestion de projet) — voire, avec humour, sur la «&nbsp;méthode Marie Kondo&nbsp;». L'idée&nbsp;: un environnement ordonné réduit les erreurs et les contaminations.</p>
+      </div>
+    </section>
+
+    <section id="archives">
+      <h2>7.3 Les archives</h2>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Exigence</th><th>Pourquoi</th></tr></thead>
+        <tbody>
+          <tr><td><strong>T° et humidité contrôlées</strong></td><td>Préserver supports papier et électroniques</td></tr>
+          <tr><td><strong>Systèmes anti-incendie à gaz</strong></td><td>Éteindre <strong>sans détruire</strong> les documents</td></tr>
+          <tr><td>Gestion des déchets</td><td>Éviter contamination / risque</td></tr>
+          <tr><td><strong>Alimentation de secours</strong></td><td>Maintenir réfrigérateurs / congélateurs en cas de coupure</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box trap">
+        <div class="box-title">Piège — pas de sprinklers dans les archives&nbsp;!</div>
+        <p>Les archives utilisent des <strong>systèmes d'extinction à gaz</strong>, <strong>PAS de sprinklers à eau</strong>&nbsp;: l'eau détruirait les documents qu'on cherche justement à protéger.</p>
+      </div>
+    </section>
+
+    <section id="environnement">
+      <h2>7.4 Monitoring environnemental</h2>
+      <ul>
+        <li><strong>Lumière directe minimisée</strong> (dégradation des échantillons / réactifs photosensibles).</li>
+        <li><strong>Monitoring de température quotidien</strong> (et enregistré).</li>
+        <li>Maîtrise de l'humidité, des vibrations, des interférences selon la sensibilité des analyses.</li>
+      </ul>
+    </section>
+
+    <section id="recap">
+      <h2>7.5 À retenir</h2>
+      <ul>
+        <li>Les locaux et conditions environnementales doivent <strong>ne pas affecter la validité</strong> des résultats.</li>
+        <li><strong>4 verbes ISO 17025&nbsp;:</strong> documenter, monitorer, contrôler, enregistrer.</li>
+        <li><strong>Séparer les activités</strong> (contamination)&nbsp;; animaleries séparées&nbsp;; PCR = flux unidirectionnel&nbsp;; organisation 5S.</li>
+        <li><strong>Archives&nbsp;:</strong> T°/humidité contrôlées, <strong>extinction à gaz (pas de sprinkler)</strong>, alimentation de secours.</li>
+        <li><strong>Monitoring&nbsp;:</strong> lumière directe minimisée, température relevée quotidiennement.</li>
+      </ul>
+    </section>
+
+    <div class="foot-nav">
+      <a href="06-personnel.html"><span class="dir">◀ Précédent</span><span class="ttl">Ch. 6 — Le personnel</span></a>
+      <a class="next" href="08-materiel.html"><span class="dir">Suivant ▶</span><span class="ttl">Ch. 8 — Matériel & réactifs</span></a>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

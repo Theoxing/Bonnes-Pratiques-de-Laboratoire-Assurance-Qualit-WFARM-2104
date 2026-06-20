@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.5 — Documentation & spécifications (conformité, arrondis)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-chapter="05">
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<button class="menu-toggle" id="menuToggle">☰ Sommaire</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="home-link">← Accueil</a>
+      <div class="course-tag">WFARM2104 · Book 3</div>
+    </div>
+    <h2>Chapitre 5</h2>
+    <nav><ul class="toc">
+      <li><a href="#types">5.1 Deux types de documentation</a></li>
+      <li><a href="#procedure">5.2 Procédure vs spécification ⭐</a></li>
+      <li><a href="#sop" class="sub">SOP & la règle des 6W</a></li>
+      <li><a href="#pyramide">5.3 Pyramide documentaire</a></li>
+      <li><a href="#corrections">5.4 Corriger une entrée (ALCOA)</a></li>
+      <li><a href="#archivage">5.5 Révision & archivage</a></li>
+      <li><a href="#specifications">5.6 Les spécifications</a></li>
+      <li><a href="#types-spec" class="sub">NMT / LT / NLT / MT</a></li>
+      <li><a href="#arrondis" class="sub">Conformité & arrondis ⭐⭐</a></li>
+      <li><a href="#exam-spec" class="sub">L'examen 2025 corrigé</a></li>
+      <li><a href="#recap">5.7 À retenir</a></li>
+    </ul></nav>
+    <div class="chapter-nav">
+      <a href="04-integrite-donnees.html">← Chapitre 4</a>
+      <a href="06-personnel.html">Chapitre 6 → Personnel</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="chapter-header">
+      <div class="kicker">Book 3 · Éléments du système qualité</div>
+      <h1>Chapitre 5 — Documentation & spécifications</h1>
+      <p class="lede">Documenter, c'est prouver. Ce chapitre distingue les types de documents (instructions vs records), explique la SOP et la pyramide documentaire, puis aborde <strong>les spécifications et la gestion des arrondis</strong> — un sujet sur lequel le professeur a explicitement annoncé <strong>5 questions à l'examen</strong>.</p>
+      <div class="slides-ref">Diapositives 153 à 181</div>
+    </header>
+
+    <section id="types">
+      <h2>5.1 Deux grands types de documentation</h2>
+      <div class="box ex">
+        <div class="box-title">Cas d'introduction — la «&nbsp;mémoire de l'eau&nbsp;»</div>
+        <p>L'affaire du Pr.&nbsp;Benveniste (l'eau «&nbsp;garderait la mémoire&nbsp;» d'une substance diluée) illustre l'importance d'une <strong>documentation rigoureuse</strong> et de la <strong>reproductibilité</strong>&nbsp;: sans elle, impossible de distinguer une vraie découverte d'un artefact.</p>
+      </div>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Rôle</th><th>Exemples</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Instruction</strong></td><td><strong>Donne</strong> de l'information (dit quoi faire)</td><td>SOP, protocoles</td></tr>
+          <tr><td><strong>Record</strong> (enregistrement)</td><td><strong>Collecte</strong> de l'information (preuve de ce qui a été fait)</td><td>Cahier de labo, formulaire, logbook</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="procedure">
+      <h2>5.2 ⭐ Procédure vs spécification vs work instruction</h2>
+      <div class="box def">
+        <div class="box-title">Définition — Procédure</div>
+        <p>Une procédure répond aux questions <strong>«&nbsp;Who, When, Where, How&nbsp;»</strong>&nbsp;: c'est la <strong>description d'un processus avec ses différentes étapes</strong>. Elle peut renvoyer à des <em>work instructions</em> plus détaillées.</p>
+      </div>
+
+      <div class="box exam">
+        <div class="box-title">Examen — QCM «&nbsp;Une procédure…&nbsp;» (Partie 2, Q2)</div>
+        <p>Bonne réponse&nbsp;: <strong>«&nbsp;Est la description d'un processus avec ses différentes étapes&nbsp;»</strong>.</p>
+        <p>Pour écarter les distracteurs, il faut connaître les voisins&nbsp;:</p>
+        <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Distracteur</th><th>En réalité, c'est la définition de…</th></tr></thead>
+          <tbody>
+            <tr><td>«&nbsp;utilisée pour collecter des infos&nbsp;»</td><td>un <strong>record</strong></td></tr>
+            <tr><td>«&nbsp;décrit le détail des exigences d'un produit/matière&nbsp;»</td><td>une <strong>spécification</strong></td></tr>
+            <tr><td>«&nbsp;instructions discrètes pour exécuter une opération et enregistrer les infos&nbsp;»</td><td>une <strong>work instruction</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <h3 id="sop">La SOP et la règle des 6W</h3>
+      <div class="box def">
+        <div class="box-title">Définition — SOP (Standard Operating Procedure)</div>
+        <p>Document décrivant comment réaliser une opération de façon standardisée. Rédigée selon la <strong>règle des 6W</strong> et dans un <strong>style impératif, mandatory, sans ambiguïté</strong>.</p>
+      </div>
+      <div class="flow">
+        <div class="step"><b>Who</b><span>qui</span></div>
+        <div class="step"><b>What</b><span>quoi</span></div>
+        <div class="step"><b>When</b><span>quand</span></div>
+        <div class="step"><b>Where</b><span>où</span></div>
+        <div class="step"><b>Why</b><span>pourquoi</span></div>
+        <div class="step"><b>How</b><span>comment</span></div>
+      </div>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>«&nbsp;Il faut des procédures <strong>pour tout</strong>&nbsp;» (principe GCLP). Tout acte ayant un impact qualité doit pouvoir s'appuyer sur une procédure écrite.</p>
+      </div>
+    </section>
+
+    <section id="pyramide">
+      <h2>5.3 La pyramide documentaire</h2>
+      <p>Dans le monde de l'entreprise (corporate), les documents s'organisent en pyramide&nbsp;: au sommet la politique qualité, puis les procédures, puis les instructions de travail, et à la base les enregistrements (records).</p>
+      <div class="flow" style="flex-direction:column;align-items:center">
+        <div class="step" style="flex:0 1 320px;text-align:center"><b>Politique / Manuel qualité</b><span>le «&nbsp;pourquoi&nbsp;» et le cadre</span></div>
+        <div class="arrow">↓</div>
+        <div class="step" style="flex:0 1 380px;text-align:center"><b>Procédures (SOP)</b><span>le «&nbsp;qui/quand/où/comment&nbsp;»</span></div>
+        <div class="arrow">↓</div>
+        <div class="step" style="flex:0 1 440px;text-align:center"><b>Work instructions</b><span>le détail opératoire</span></div>
+        <div class="arrow">↓</div>
+        <div class="step" style="flex:0 1 500px;text-align:center"><b>Records / formulaires</b><span>la preuve de l'exécution</span></div>
+      </div>
+      <div class="box def">
+        <div class="box-title">Définition — Document Control Plan</div>
+        <p>Plan de maîtrise documentaire&nbsp;: tient la <strong>master list</strong> des SOP. Revue recommandée <strong>tous les 2 ans</strong> (annuelle conseillée&nbsp;; certaines autres réglementations tolèrent 3 ans).</p>
+      </div>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>Les plans (de contrôle documentaire) ne sont <strong>jamais eux-mêmes identifiés comme des documents à revoir</strong> — subtilité à garder en tête.</p>
+      </div>
+    </section>
+
+    <section id="corrections">
+      <h2>5.4 Corriger une entrée — la méthode ALCOA</h2>
+      <div class="box def">
+        <div class="box-title">Procédure de correction d'une entrée manuscrite</div>
+        <ol>
+          <li><strong>Un seul trait simple</strong> sur l'erreur (l'original doit rester <strong>lisible</strong> — ne jamais masquer).</li>
+          <li>Écrire la <strong>correction à côté</strong> ou au-dessus.</li>
+          <li>Apposer <strong>initiales + paraphe + date</strong>.</li>
+          <li><strong>Justifier</strong> si la raison de la correction n'est pas évidente.</li>
+        </ol>
+      </div>
+      <div class="box trap">
+        <div class="box-title">Piège</div>
+        <p>Blanco / correcteur, gribouillage qui masque, gommage&nbsp;: <strong>strictement interdits</strong>. Ils violent les principes <em>Legible</em> et <em>Original</em> d'ALCOA (voir Ch.4).</p>
+      </div>
+    </section>
+
+    <section id="archivage">
+      <h2>5.5 Révision, approbation & archivage</h2>
+      <div class="box note">
+        <div class="box-title">Note du cours</div>
+        <p>«&nbsp;Une phase de <strong>révision et d'approbation</strong> est nécessaire à la validation&nbsp;» d'un document. Un document n'est applicable qu'une fois revu <em>et</em> approuvé.</p>
+      </div>
+      <p><strong>Traçabilité&nbsp;:</strong> on garde tout l'<strong>historique des versions</strong>, même les versions obsolètes (on archive, on ne détruit pas l'histoire). <strong>Archivage&nbsp;:</strong> préserver les documents de manière à pouvoir <strong>reconstruire</strong> une étude a posteriori.</p>
+    </section>
+
+    <section id="specifications">
+      <h2>5.6 Les spécifications</h2>
+      <div class="box def">
+        <div class="box-title">Définition — Spécification</div>
+        <p>Document de base qui liste, <strong>pour chaque produit</strong>&nbsp;: les <strong>attributs à tester</strong>, la <strong>méthode</strong> employée, et les <strong>limites d'acceptation</strong>. Référence&nbsp;: <strong>ICH Q6</strong>. On distingue les spécifications de la <em>drug substance</em> (principe actif) et du <em>drug product</em> (produit fini).</p>
+      </div>
+
+      <h3 id="types-spec">Les types de limite</h3>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Sigle</th><th>Signification</th><th>Symbole</th><th>Conforme si…</th></tr></thead>
+        <tbody>
+          <tr><td><strong>NMT</strong></td><td>Not More Than</td><td>≤</td><td>résultat ≤ limite</td></tr>
+          <tr><td><strong>LT</strong></td><td>Less Than</td><td>&lt;</td><td>résultat &lt; limite (strict)</td></tr>
+          <tr><td><strong>NLT</strong></td><td>Not Less Than</td><td>≥</td><td>résultat ≥ limite</td></tr>
+          <tr><td><strong>MT</strong></td><td>More Than</td><td>&gt;</td><td>résultat &gt; limite (strict)</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box trap">
+        <div class="box-title">Piège — strict vs non strict</div>
+        <p>Attention à la frontière&nbsp;: avec <strong>LT (&lt;)</strong> et <strong>MT (&gt;)</strong>, une valeur <em>égale</em> à la limite est <strong>NON-conforme</strong>. Avec <strong>NMT (≤)</strong> et <strong>NLT (≥)</strong>, l'égalité est <strong>conforme</strong>.</p>
+      </div>
+
+      <h3 id="arrondis">⭐⭐ Conformité & arrondis</h3>
+      <div class="box exam">
+        <div class="box-title">Examen — note CRITIQUE du professeur</div>
+        <p>«&nbsp;<strong>=&gt; 5 questions à l'examen sur la conformité &amp; les arrondis&nbsp;!!</strong>&nbsp;» Et effectivement, l'examen 2025 ouvre sur une Partie 1 (/10) entièrement dédiée à ce point.</p>
+      </div>
+      <div class="box def">
+        <div class="box-title">La règle d'or</div>
+        <p>«&nbsp;<strong>Rounding should be applied BEFORE interpreting the result&nbsp;!</strong>&nbsp;» On <strong>arrondit d'abord</strong> le résultat <strong>au nombre de décimales de la spécification</strong> (méthode <em>round-half-up</em>), <strong>puis on compare</strong>.</p>
+        <p>La spécification dicte la précision&nbsp;: une spec écrite «&nbsp;5.0&nbsp;» impose d'arrondir à 1 décimale&nbsp;; une spec «&nbsp;5&nbsp;» impose d'arrondir à l'unité.</p>
+      </div>
+
+      <h4>Exemples de référence (slide 180)</h4>
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Spéc.</th><th>Résultat brut</th><th>Arrondi (à la précision de la spec)</th><th>Comparaison</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td>NMT 5%</td><td>5,45%</td><td>5% (0 déc.)</td><td>5 ≤ 5</td><td class="tag-ok">Conforme</td></tr>
+          <tr><td>LT 5%</td><td>4,56%</td><td>5% (0 déc.)</td><td>5 &lt; 5 faux</td><td class="tag-no">Non-conforme</td></tr>
+          <tr><td>MT 6%</td><td>6,34%</td><td>6% (0 déc.)</td><td>6 &gt; 6 faux</td><td class="tag-no">Non-conforme</td></tr>
+          <tr><td>NMT 5.0%</td><td>5,45%</td><td>5,5% (1 déc.)</td><td>5,5 ≤ 5,0 faux</td><td class="tag-no">Non-conforme</td></tr>
+          <tr><td>NMT 5.0%</td><td>5,04%</td><td>5,0% (1 déc.)</td><td>5,0 ≤ 5,0</td><td class="tag-ok">Conforme</td></tr>
+          <tr><td>NLT 5.0%</td><td>4,95%</td><td>5,0% (1 déc.)</td><td>5,0 ≥ 5,0</td><td class="tag-ok">Conforme</td></tr>
+          <tr><td>LT 5.0%</td><td>4,75%</td><td>4,8% (1 déc.)</td><td>4,8 &lt; 5,0</td><td class="tag-ok">Conforme</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box trap">
+        <div class="box-title">Le piège du nombre de décimales</div>
+        <p>Comparez les lignes «&nbsp;NMT 5%&nbsp;» (5,45 → arrondi <strong>5</strong> → conforme) et «&nbsp;NMT 5.0%&nbsp;» (5,45 → arrondi <strong>5,5</strong> → non-conforme). <strong>Même résultat brut, statut opposé</strong>, uniquement à cause du nombre de décimales de la spec&nbsp;! C'est exactement ce que le prof veut tester.</p>
+      </div>
+
+      <h3 id="exam-spec">L'examen 2025 — Partie 1 corrigée (/10)</h3>
+      <div class="box exam">
+        <div class="box-title">Examen — les 5 résultats, corrigés et justifiés</div>
+        <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Spéc.</th><th>Résultat</th><th>Raisonnement</th><th>Statut</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>&lt; 6.0 µg/mL</td><td>5,951 µg/mL</td><td>arrondi 1 déc. → <strong>6,0</strong>&nbsp;; 6,0 &lt; 6,0 est <strong>faux</strong></td><td class="tag-no">Non-conforme</td></tr>
+            <tr><td>2</td><td>≤ 5 µg/mL</td><td>5,37 µg/mL</td><td>arrondi 0 déc. → <strong>5</strong>&nbsp;; 5 ≤ 5 <strong>vrai</strong></td><td class="tag-ok">Conforme</td></tr>
+            <tr><td>3</td><td>entre 95 et 105 %</td><td>105,47 %</td><td>arrondi 0 déc. → <strong>105</strong>&nbsp;; 105 ≤ 105 <strong>vrai</strong></td><td class="tag-ok">Conforme</td></tr>
+            <tr><td>4</td><td>LT 3.0 kDa</td><td>2970 Da</td><td>conversion&nbsp;: 2970 Da = <strong>2,970 kDa</strong>&nbsp;; arrondi 1 déc. → 3,0&nbsp;; 3,0 &lt; 3,0 <strong>faux</strong></td><td class="tag-no">Non-conforme</td></tr>
+            <tr><td>5</td><td>NLT 45.0 mg/mL</td><td>44,99 <strong>µg</strong>/mL</td><td>conversion&nbsp;: 44,99 µg/mL = <strong>0,045 mg/mL</strong> (1000× trop bas)</td><td class="tag-no">Non-conforme</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p><strong>Les deux pièges sont aux questions 4 et 5&nbsp;:</strong></p>
+        <ul>
+          <li><strong>Q4 — piège de conversion d'unité</strong> (Da ↔ kDa). On compare des kDa&nbsp;: il faut convertir 2970 Da en 2,970 kDa <em>avant</em> d'arrondir.</li>
+          <li><strong>Q5 — piège d'unité µg vs mg.</strong> Le résultat est en <strong>µg</strong>/mL alors que la spec est en <strong>mg</strong>/mL&nbsp;: le résultat est 1000× plus bas que la limite → massivement non-conforme. Toujours <strong>vérifier l'unité avant de comparer</strong>.</li>
+        </ul>
+      </div>
+      <div class="box tip">
+        <div class="box-title">Méthode à appliquer systématiquement</div>
+        <ol>
+          <li><strong>Harmoniser les unités</strong> (résultat et spec dans la même unité).</li>
+          <li><strong>Arrondir</strong> le résultat à la précision (nb de décimales) de la spec, en <em>round-half-up</em>.</li>
+          <li><strong>Comparer</strong> en respectant strict (&lt;, &gt;) vs non-strict (≤, ≥).</li>
+          <li><strong>Conclure</strong> et justifier brièvement.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="recap">
+      <h2>5.7 À retenir</h2>
+      <ul>
+        <li><strong>2 types de doc&nbsp;:</strong> instruction (SOP, protocole) vs record (cahier, formulaire, logbook).</li>
+        <li><strong>Procédure</strong> = description d'un processus et de ses étapes (≠ spécification = exigences produit&nbsp;; ≠ work instruction = instructions discrètes).</li>
+        <li><strong>SOP&nbsp;:</strong> règle des 6W, style impératif.</li>
+        <li><strong>Correction ALCOA&nbsp;:</strong> 1 trait simple + correction à côté + initiales/paraphe/date + justification.</li>
+        <li><strong>Spécification&nbsp;:</strong> attributs / méthode / limites (ICH Q6). Sigles&nbsp;: NMT (≤), LT (&lt;), NLT (≥), MT (&gt;).</li>
+        <li><strong>⭐ Arrondis&nbsp;:</strong> arrondir <em>avant</em> d'interpréter, à la précision de la spec&nbsp;; attention aux pièges d'unités (µg/mg, Da/kDa) et au strict/non-strict.</li>
+      </ul>
+    </section>
+
+    <div class="foot-nav">
+      <a href="04-integrite-donnees.html"><span class="dir">◀ Précédent</span><span class="ttl">Ch. 4 — Intégrité des données</span></a>
+      <a class="next" href="06-personnel.html"><span class="dir">Suivant ▶</span><span class="ttl">Ch. 6 — Le personnel</span></a>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
